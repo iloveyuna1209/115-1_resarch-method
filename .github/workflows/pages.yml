@@ -50,7 +50,7 @@ jobs:
             .t{{font-weight:700;font-size:16px;margin-bottom:4px;}}
             .p{{font-size:12px;color:#645F57;font-family:monospace;}}
           </style></head><body><main>
-          <h1>田野手札｜互動簡報總目錄</h1>
+          <h1>研究方法｜互動簡報總目錄</h1>
           <div class="sub">自動彙整本專案所有互動式網頁（共 {len(items)} 份）</div>
           <div class="grid">{cards}</div></main></body></html>"""
           open('index.html', 'w', encoding='utf-8').write(page)
