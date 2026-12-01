@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>田野實戰故事｜Mason 質性訪談 × Kozinets 網路民族誌 互動導讀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper-bg: #F6F3EB;
+      --paper-card: #FCFBF7;
+      --paper-tint: #EFECE2;
+      --ink-main: #35322D;
+      --ink-muted: #645F57;
+      --ink-light: #928B80;
+      --line-pencil: #CFC8B8;
+      --line-ink: #4A453E;
+      --sage: #6A8270;
+      --sage-soft: #E4ECE5;
+      --terracotta: #B67463;
+      --terracotta-soft: #F4E5E0;
+      --slate: #61798A;
+      --slate-soft: #E2EAF0;
+      --ochre: #BC9C5E;
+      --ochre-soft: #F4ECD7;
+      --plum: #877283;
+      --plum-soft: #ECE5EB;
+    }
+
+    html.dark-sketch {
+      --paper-bg: #22211E;
+      --paper-card: #2B2925;
+      --paper-tint: #35322C;
+      --ink-main: #EAE4D7;
+      --ink-muted: #BEB7A9;
+      --ink-light: #8D867A;
+      --line-pencil: #4E4A42;
+      --line-ink: #A8A090;
+      --sage: #8EA694;
+      --sage-soft: #2A362D;
+      --terracotta: #D18E7D;
+      --terracotta-soft: #3E2B26;
+      --slate: #89A3B8;
+      --slate-soft: #26333D;
+      --ochre: #D6B97E;
+      --ochre-soft: #3C3423;
+      --plum: #B099AC;
+      --plum-soft: #372D36;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background-image:
+        radial-gradient(rgba(74, 69, 62, 0.055) 1px, transparent 0),
+        linear-gradient(to bottom, transparent 31px, rgba(74, 69, 62, 0.035) 32px);
+      background-size: 24px 24px, 100% 32px;
+      line-height: 1.78;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #chapter-nav {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    #chapter-nav::-webkit-scrollbar { display: none; }
+
+    .font-hand {
+      font-family: "Kaiti TC", "DFKai-SB", "BiauKai", "Noto Serif TC", Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+
+    .sketch-box {
+      background-color: var(--paper-card);
+      border: 1.8px solid var(--line-ink);
+      border-radius: 22px 6px 18px 8px / 7px 20px 6px 22px;
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.11);
+    }
+
+    .sketch-box-soft {
+      background-color: var(--paper-card);
+      border: 1.5px dashed var(--line-pencil);
+      border-radius: 14px 8px 16px 10px / 9px 14px 8px 16px;
+    }
+
+    .sketch-btn {
+      border: 1.6px solid var(--line-ink);
+      border-radius: 18px 5px 15px 6px / 6px 16px 5px 18px;
+      box-shadow: 2px 3px 0px rgba(53, 50, 45, 0.13);
+      transition: all 0.15s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .sketch-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 4px 0px rgba(53, 50, 45, 0.19);
+    }
+    .sketch-btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px rgba(53, 50, 45, 0.13);
+    }
+
+    .sketch-pill {
+      border: 1.4px solid var(--line-ink);
+      border-radius: 999px 820px 950px 880px / 850px 950px 820px 999px;
+    }
+
+    .washi-tape { position: relative; }
+    .washi-tape::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.4deg);
+      width: 88px;
+      height: 18px;
+      background: rgba(188, 156, 94, 0.34);
+      border-left: 1px dashed rgba(74, 69, 62, 0.25);
+      border-right: 1px dashed rgba(74, 69, 62, 0.25);
+      pointer-events: none;
+    }
+
+    .ink-stamp {
+      border: 2px solid currentColor;
+      border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px;
+      transform: rotate(-2deg);
+      display: inline-block;
+      padding: 2px 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* HBR Story Editorial Styling */
+    .story-prose p {
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+      color: var(--ink-main);
+    }
+    .story-quote {
+      border-left: 3.5px solid var(--terracotta);
+      background: var(--paper-tint);
+      padding: 0.85rem 1.15rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.9rem;
+      color: var(--ink-main);
+    }
+    .term {
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      border-bottom: 1.5px dotted var(--line-ink);
+    }
+    .term-m { background: var(--terracotta-soft); }
+    .term-k { background: var(--slate-soft); }
+    .term-s { background: var(--sage-soft); }
+    .term-o { background: var(--ochre-soft); }
+
+    /* Interactive Drag / Drop + Mobile Tap */
+    .drag-card { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    .drag-card:active { cursor: grabbing; }
+    .drag-card.selected-pick {
+      outline: 2.5px solid var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 4px 5px 0px rgba(182, 116, 99, 0.28);
+    }
+    .drop-zone { transition: all 0.15s ease; touch-action: manipulation; }
+    .drop-zone.drag-over {
+      border-color: var(--terracotta) !important;
+      border-style: solid !important;
+      transform: scale(1.01);
+    }
+    .drop-zone.ready-target {
+      border-color: var(--terracotta) !important;
+      box-shadow: 0 0 0 3px rgba(182, 116, 99, 0.22);
+      cursor: pointer;
+    }
+
+    .shake-gentle { animation: shakeGentle 0.35s ease; }
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .stage-panel { display: none; animation: fadeSketch 0.26s ease; }
+    .stage-panel.active { display: block; }
+    @keyframes fadeSketch {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input[type="range"].sketch-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--paper-tint);
+      border: 1.4px solid var(--line-ink);
+      border-radius: 999px;
+      outline: none;
+      touch-action: pan-y;
+    }
+    input[type="range"].sketch-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 55% 45% 52% 48% / 48% 55% 45% 52%;
+      background: var(--terracotta);
+      border: 1.8px solid var(--line-ink);
+      cursor: pointer;
+      box-shadow: 1px 2px 0px rgba(53, 50, 45, 0.25);
+    }
+    @media (pointer: coarse) {
+      input[type="range"].sketch-range { height: 10px; }
+      input[type="range"].sketch-range::-webkit-slider-thumb { width: 28px; height: 28px; }
+    }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .stage-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b-2 border-[var(--line-ink)] bg-[var(--paper-bg)]/95 backdrop-blur-sm no-print">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 sketch-pill bg-[var(--ochre-soft)] flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-main)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="8" y1="7" x2="16" y2="7"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-hand text-lg md:text-xl font-bold leading-tight">
+              小安的田野實戰課：如何聽懂「沒說出口的真相」？
+            </h1>
+            <p class="text-xs text-[var(--ink-muted)]">
+              轉譯整合 Mason (2002) Ch.4 質性訪談 × Kozinets (2010) Ch.4 網路民族誌｜先讀故事 → 再動手練
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 relative">
+          <div class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sketch-box-soft bg-[var(--paper-card)]">
+            <span class="text-xs text-[var(--ink-muted)] hidden sm:inline">演練通關</span>
+            <div class="w-16 sm:w-20 h-2.5 bg-[var(--paper-tint)] border border-[var(--line-ink)] rounded-full overflow-hidden">
+              <div id="global-progress-bar" class="h-full bg-[var(--sage)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="global-progress-text" class="text-xs font-mono font-bold">0/8</span>
+          </div>
+
+          <button id="btn-save-menu" class="sketch-btn bg-[var(--paper-card)] px-2.5 py-1.5 text-xs flex items-center gap-1" title="進度存檔、匯出與重置">
+            <span>💾</span><span class="hidden sm:inline">進度</span>
+          </button>
+
+          <button id="theme-toggle" class="sketch-btn bg-[var(--paper-card)] px-2.5 py-1.5 text-xs">☾ 夜讀紙</button>
+
+          <!-- Progress Popover Menu -->
+          <div id="save-popover" class="hidden absolute right-0 top-11 z-50 w-60 sketch-box p-3 bg-[var(--paper-card)] space-y-2 text-xs">
+            <div class="flex items-center justify-between pb-1.5 border-b border-dashed border-[var(--line-pencil)]">
+              <span class="font-bold">進度管理</span>
+              <span id="save-status-text" class="text-[11px] text-[var(--sage)]">✓ 已自動存檔</span>
+            </div>
+            <button id="btn-export-json" class="sketch-btn w-full text-left px-2.5 py-2 bg-[var(--paper-bg)]">⬇️ 匯出進度檔 (.json)</button>
+            <button id="btn-import-json" class="sketch-btn w-full text-left px-2.5 py-2 bg-[var(--paper-bg)]">⬆️ 載入進度檔 (.json)</button>
+            <button id="btn-copy-link" class="sketch-btn w-full text-left px-2.5 py-2 bg-[var(--sage-soft)]">🔗 複製含進度的連結</button>
+            <button id="btn-reset-all" class="sketch-btn w-full text-left px-2.5 py-2 bg-[var(--terracotta-soft)] text-[var(--ink-main)]">↺ 重置全部進度</button>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            <div id="save-toast" class="hidden text-center py-1 rounded bg-[var(--ochre-soft)] font-bold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Story Arc Nav -->
+      <nav id="chapter-nav" class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button data-stage="0" class="nav-tab sketch-pill px-3 py-1 text-xs whitespace-nowrap"></button>
+        <button data-stage="1" class="nav-tab sketch-pill px-3 py-1 text-xs whitespace-nowrap"></button>
+        <button data-stage="2" class="nav-tab sketch-pill px-3 py-1 text-xs whitespace-nowrap"></button>
+        <button data-stage="3" class="nav-tab sketch-pill px-3 py-1 text-xs whitespace-nowrap"></button>
+        <button data-stage="4" class="nav-tab sketch-pill px-3 py-1 text-xs whitespace-nowrap"></button>
+        <button data-stage="5" class="nav-tab sketch-pill px-3 py-1 text-xs whitespace-nowrap"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 md:py-8 space-y-6">
+
+    <!-- ==================== ACT 1 ==================== -->
+    <section id="stage-0" class="stage-panel active space-y-6">
+      <!-- Story Header & Narrative -->
+      <article class="sketch-box washi-tape p-6 md:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--terracotta-soft)] font-bold">第 1 幕 · 破題與心態轉換</span>
+          <span class="text-xs text-[var(--ink-muted)]">對應 Mason Ch.4 (pp. 62–67)</span>
+        </div>
+
+        <h2 class="font-hand text-2xl md:text-3xl font-bold leading-snug">
+          為什麼發問卷拿到一堆「正確答案」，卻完全看不見真實？
+        </h2>
+
+        <div class="story-prose">
+          <p>
+            剛進研究所的小安，接下了一個棘手的研究題目：<strong>「當代家庭在面對長輩遺產與照顧責任時，家人之間究竟怎麼協商？」</strong>（這正是 Jennifer Mason 原書裡貫穿全章的真實研究案例）。
+          </p>
+          <p>
+            一開始，小安打算走最省力的路：設計一份標準化問卷，問大家「你贊成平分遺產嗎？」。結果收回來的答案清一色都是「當然要公平」、「一家人不計較」——<strong>看起來很整齊，卻徹底失真</strong>。小安改找朋友「隨便聊聊」，結果聊了兩小時全是零碎的家庭抱怨，回到書桌依然不知道怎麼回答研究問題。
+          </p>
+          <div class="story-quote my-4">
+            <strong>💡 HBR 式洞見轉譯：</strong>小安踩中的，正是質性研究最常見的兩個極端迷思——把訪談當成<strong>「挖礦」</strong>，或者當成<strong>「無結構閒聊」</strong>。
+          </div>
+          <p>
+            Mason (2002) 在第四章一開始就點破關鍵：許多人以為受訪者腦中早已存著一顆顆「既定事實」，訪員只要像礦工一樣問標準題、消除偏差（bias），就能把事實完好無缺地<span class="term term-m">挖掘（Excavation）</span>出來。但社會真實根本不是這樣運作的！當你問一個人「你對遺產的看法」，他是在<strong>當下與你的對話脈絡中，一邊回憶、一邊組織、一邊試探你的反應</strong>，才把意義重新建構出來。因此，質性訪談的本質是知識的<span class="term term-m">共構／重建（Construction / Reconstruction）</span>（Mason, 2002; Kvale, 1996）。
+          </p>
+          <p>
+            也正因為知識是「情境化（situated）」的，Mason 拒絕把訪談互動當成必須消滅的雜訊（bias）——為了在不同受訪者的生活脈絡中取得「真正可比較」的深度理解，你反而常常需要對不同人問<strong>不同的問題</strong>（追求深度與圓融，而非問卷式的表面一致）。同時，Mason 也直言坊間常說的「無結構訪談（unstructured）」是個誤稱：沒有任何研究訪談真的毫無結構，它應該是 Burgess (1984) 所說的<span class="term term-m">「有目的的對話（Conversations with a purpose）」</span>——表面聽起來自然放鬆，背後卻仰賴研究者高度的智力準備與自我<span class="term term-m">反思性（Reflexivity）</span>。
+          </p>
+        </div>
+
+        <!-- Quick Takeaway Strip -->
+        <div class="grid sm:grid-cols-3 gap-3 text-xs pt-2">
+          <div class="sketch-box-soft p-3 bg-[var(--paper-bg)]">
+            <strong class="text-[var(--terracotta)]">1. 換掉「挖礦腦」</strong><br/>
+            別問抽象假設題（「你一般怎麼看？」），改喚起具體生活事件（「上次家裡吵房子發生了什麼？」）。
+          </div>
+          <div class="sketch-box-soft p-3 bg-[var(--paper-bg)]">
+            <strong class="text-[var(--terracotta)]">2. 互動不是 Bias</strong><br/>
+            無法把事實從互動剝離；研究者不是中立錄音機，而是主動參與共構的反思者。
+          </div>
+          <div class="sketch-box-soft p-3 bg-[var(--paper-bg)]">
+            <strong class="text-[var(--terracotta)]">3. 埋下轉折伏筆</strong><br/>
+            不過小安很快發現：面對面訪談時，很多受訪者顧忌「家醜不外揚」不敢講真話——下一幕該怎麼破局？
+          </div>
+        </div>
+      </article>
+
+      <!-- Practice 1: Learn-then-Practice -->
+      <div class="sketch-box p-6 space-y-5 bg-[var(--paper-card)]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--ochre-soft)] font-bold">✏️ 學完馬上練 · 演練 1</span>
+            <h3 class="font-hand text-xl font-bold mt-1.5">幫小安改訪談稿：揪出她踩中的 3 個 Mason 地雷！</h3>
+            <p class="text-xs text-[var(--ink-muted)]">剛學完「挖掘 vs. 共構」與「有目的的對話」，現在直接點擊下方逐字稿裡踩雷的 <strong>3 句訪員發言</strong>：</p>
+          </div>
+          <span id="p1-badge" class="text-xs font-mono font-bold px-3 py-1 sketch-pill bg-[var(--paper-bg)]">已揪出 0 / 3</span>
+        </div>
+
+        <div id="flaw-transcript" class="space-y-2.5"></div>
+        <div id="flaw-feedback" class="hidden sketch-box-soft p-3 text-xs bg-[var(--paper-bg)]"></div>
+        <div id="flaw-unlock" class="hidden sketch-box p-4 bg-[var(--sage-soft)]/55 text-xs sm:text-sm space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="ink-stamp text-xs text-[var(--sage)]">✓ 演練 1 通關</span>
+            <strong class="font-hand text-base">你已掌握 Mason 的底層知識論！</strong>
+          </div>
+          <p>小安修正了提問方式，順利約到幾位受訪者。但她馬上撞上第二道牆：<strong>很多年輕人當面只敢說「聽爸媽的」，轉身卻在匿名論壇爆氣發文……</strong> 點選「下一幕」，看 Kozinets 如何接棒破局！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2 ==================== -->
+    <section id="stage-1" class="stage-panel space-y-6">
+      <article class="sketch-box washi-tape p-6 md:p-8 space-y-5">
+        <div class="p-3 rounded-lg bg-[var(--paper-tint)] border-l-4 border-[var(--slate)] text-xs text-[var(--ink-muted)]">
+          <strong>🔗 承接第 1 幕：</strong>小安學會了怎麼做「有目的的對話」，卻也親眼見證 Mason 章末（p. 83）的提醒——面對面訪談高度依賴「當面言說（talk &amp; text）」，受限於禮貌與社會期待。於是小安滑開了論壇與臉書社團，發現滿滿的真實血淚文……
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--slate-soft)] font-bold">第 2 幕 · 場域抉擇（線上 vs. 線下）</span>
+          <span class="text-xs text-[var(--ink-muted)]">對應 Kozinets Ch.4 (pp. 58–68)</span>
+        </div>
+
+        <h2 class="font-hand text-2xl md:text-3xl font-bold leading-snug">
+          「乾脆不出門了，只抓論壇貼文寫論文行不行？」
+        </h2>
+
+        <div class="story-prose">
+          <p>
+            看到匿名論壇上大家把家族分產內幕講得如此赤裸，小安心動了：「既然線上資料這麼豐富，我乾脆只做線上觀察，連面都不用見，行不行？」
+          </p>
+          <p>
+            指導教授先介紹了 Robert Kozinets (2010) 的<span class="term term-k">網路民族誌（Netnography）</span>——這是一種以電腦中介溝通（CMC）為資料來源的線上參與觀察。過去有學者（如 Christine Hine, 2000）質疑沒有面對面接觸的虛擬民族誌「只是不完整的次等品（<em>almost but not quite like the real thing</em>）」，但 Kozinets 霸氣反駁：民族誌本來就是一杯<span class="term term-k">「方法論調酒（cocktail of methodologies）」</span>與不斷適應場域的<span class="term term-k">拼裝（Bricolage）</span>（Hobbs, 2006）。「真實性」是社會建構的，線上田野絕非次等品！
+          </p>
+          <div class="story-quote my-4">
+            <strong>💡 關鍵決策點：你到底能不能「只做純網路民族誌」？</strong><br/>
+            Kozinets 丟給小安一把超好用的解剖刀，先把研究分成兩類：
+          </div>
+          <div class="grid md:grid-cols-2 gap-3.5 my-3 text-sm">
+            <div class="sketch-box-soft p-4 bg-[var(--slate-soft)]/35">
+              <strong class="font-hand text-base">① Research on 'Online Communities'</strong><br/>
+              <span class="text-xs text-[var(--ink-muted)]">研究焦點<strong>直接就在線上社群文化本身</strong>（例如：肥皂劇論壇怎麼接納新手、網路迷因語言怎麼演化）。這類研究做<strong>「純網路民族誌」</strong>就完全自足！</span>
+            </div>
+            <div class="sketch-box-soft p-4 bg-[var(--ochre-soft)]/35">
+              <strong class="font-hand text-base">② Research into 'Communities Online'</strong><br/>
+              <span class="text-xs text-[var(--ink-muted)]">研究焦點是<strong>延伸到網路之外的廣泛社會現象</strong>（例如：丹麥土耳其移工的處境、<em>Star Trek</em> 迷文化，或小安研究的「當代家庭遺產協商」）。這類研究絕不能只靠一個論壇以偏概全，必須走<strong>「混合民族誌（Blended）」</strong>！</span>
+            </div>
+          </div>
+          <p>
+            為了更精準調配「線上 vs. 線下」的比例，Kozinets (pp. 66–67) 提出了著名的 <strong>Figure 4.2 光譜與三大決策指標</strong>：① 線上與線下的社會世界是整合還是分離？② 需要實體觀察身體默會行為，還是線上言說就夠？③ 需要驗證真實人口變項（年齡/性別/身分），還是看線上展演就夠？同時，Garcia 等人（2009）更預言：當代人的生活早已線上線下高度交織，「純線下民族誌」的時代可能正在終結！
+          </p>
+        </div>
+      </article>
+
+      <!-- Practice 2 & 3 -->
+      <div class="sketch-box p-6 space-y-6 bg-[var(--paper-card)]">
+        <!-- Practice 2: Drag & Sort -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--slate-soft)] font-bold">✏️ 學完馬上練 · 演練 2</span>
+              <h3 class="font-hand text-lg font-bold mt-1">拖曳分類箱：這 6 個經典研究，哪些能做「純網路」，哪些必須「混合」？</h3>
+              <p class="text-xs text-[var(--ink-muted)]">拖曳卡片（或先點卡片 → 再點目標箱），答錯會溫和彈回並給原書線索！</p>
+            </div>
+            <span id="p2-badge" class="text-xs font-mono font-bold px-2.5 py-1 sketch-pill bg-[var(--paper-bg)]">0 / 6</span>
+          </div>
+
+          <div id="comm-pool" class="flex flex-wrap gap-2 min-h-[50px]"></div>
+          <div id="comm-selected-banner" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--ochre-soft)] border border-[var(--line-ink)] font-medium"></div>
+          <div id="comm-hint" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-dashed border-[var(--terracotta)]"></div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div data-bucket="online_comm" class="comm-bucket drop-zone sketch-box p-4 bg-[var(--slate-soft)]/35 min-h-[135px] space-y-2">
+              <div class="font-hand font-bold text-sm">💻 Online Communities（純網路即可）</div>
+              <div class="bucket-items space-y-1.5"></div>
+            </div>
+            <div data-bucket="comm_online" class="comm-bucket drop-zone sketch-box p-4 bg-[var(--ochre-soft)]/35 min-h-[135px] space-y-2">
+              <div class="font-hand font-bold text-sm">🌍 Communities Online（須線上線下混合）</div>
+              <div class="bucket-items space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-dashed border-[var(--line-pencil)]"/>
+
+        <!-- Practice 3: Spectrum Simulator -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--ochre-soft)] font-bold">🎛️ 決策模擬 · 演練 3</span>
+              <h3 class="font-hand text-lg font-bold mt-1">幫小安調配「Figure 4.2 線上／線下光譜」</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="kozinets-presets"></div>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-6 space-y-3.5">
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-medium"><span>1. 社會世界整合度</span><span id="val-s1" class="font-mono text-[var(--slate)]">50%</span></div>
+                <input id="slider-s1" type="range" min="0" max="100" value="50" class="sketch-range" />
+                <div class="flex justify-between text-[11px] text-[var(--ink-muted)]"><span>線下實體為核心</span><span>行為完全發生於線上</span></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-medium"><span>2. 實體觀察 vs. 線上言說</span><span id="val-s2" class="font-mono text-[var(--slate)]">50%</span></div>
+                <input id="slider-s2" type="range" min="0" max="100" value="50" class="sketch-range" />
+                <div class="flex justify-between text-[11px] text-[var(--ink-muted)]"><span>須觀察身體默會行為</span><span>線上文字/影音足夠</span></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs font-medium"><span>3. 真實身分 vs. 線上展演</span><span id="val-s3" class="font-mono text-[var(--slate)]">50%</span></div>
+                <input id="slider-s3" type="range" min="0" max="100" value="50" class="sketch-range" />
+                <div class="flex justify-between text-[11px] text-[var(--ink-muted)]"><span>須核對真實人口背景</span><span>線上匿名展演即足夠</span></div>
+              </div>
+            </div>
+            <div class="md:col-span-6 space-y-2.5">
+              <div class="sketch-box p-3 bg-[var(--paper-bg)]">
+                <svg viewBox="0 0 360 185" class="w-full h-auto" aria-label="Kozinets Figure 4.2">
+                  <rect x="20" y="16" width="24" height="128" fill="var(--terracotta-soft)" stroke="var(--line-ink)" stroke-width="1.6"/>
+                  <text x="32" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-main)" transform="rotate(-90 32 80)">PURE ETHNOGRAPHY</text>
+                  <rect x="316" y="16" width="24" height="128" fill="var(--slate-soft)" stroke="var(--line-ink)" stroke-width="1.6"/>
+                  <text x="328" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-main)" transform="rotate(90 328 80)">PURE NETNOGRAPHY</text>
+                  <polygon points="44,16 316,144 44,144" fill="var(--terracotta-soft)" opacity="0.35"/>
+                  <polygon points="44,16 316,16 316,144" fill="var(--slate-soft)" opacity="0.35"/>
+                  <line x1="44" y1="16" x2="316" y2="144" stroke="var(--line-ink)" stroke-width="1.8" stroke-dasharray="5 4"/>
+                  <line x1="44" y1="144" x2="316" y2="144" stroke="var(--line-ink)" stroke-width="1.8"/>
+                  <text x="180" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-main)" transform="rotate(25 180 72)">BLENDED ETHNOGRAPHY / NETNOGRAPHY</text>
+                  <text x="52" y="166" font-size="9" fill="var(--ink-muted)">實體面對面</text>
+                  <text x="180" y="166" text-anchor="middle" font-size="9" fill="var(--ink-muted)">線上 + 線下混合</text>
+                  <text x="308" y="166" text-anchor="end" font-size="9" fill="var(--ink-muted)">純線上互動</text>
+                  <g id="spectrum-pin" transform="translate(180, 80)">
+                    <line x1="0" y1="-64" x2="0" y2="64" stroke="var(--terracotta)" stroke-width="1.6" stroke-dasharray="3 2"/>
+                    <circle cx="0" cy="0" r="9" fill="var(--ochre)" stroke="var(--line-ink)" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="3" fill="var(--ink-main)"/>
+                  </g>
+                </svg>
+              </div>
+              <div id="spectrum-result" class="sketch-box-soft p-3 text-xs bg-[var(--paper-bg)]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3 ==================== -->
+    <section id="stage-2" class="stage-panel space-y-6">
+      <article class="sketch-box washi-tape p-6 md:p-8 space-y-5">
+        <div class="p-3 rounded-lg bg-[var(--paper-tint)] border-l-4 border-[var(--ochre)] text-xs text-[var(--ink-muted)]">
+          <strong>🔗 承接第 2 幕：</strong>小安終於拍板定案——她的研究必須走<strong>「混合設計（Blended）」</strong>：一邊做面對面深度訪談（Mason），一邊進入匿名論壇做網路民族誌（Kozinets）。出發前夕，該怎麼準備才不會在現場手忙腳亂？
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--ochre-soft)] font-bold">第 3 幕 · 出征前的作戰藍圖</span>
+          <span class="text-xs text-[var(--ink-muted)]">對應 Mason (pp. 67–75) × Kozinets (pp. 60–61)</span>
+        </div>
+
+        <h2 class="font-hand text-2xl md:text-3xl font-bold leading-snug">
+          不帶死板問卷腳本，靠什麼在現場「臨場思考」？
+        </h2>
+
+        <div class="story-prose">
+          <p>
+            很多新手以為「不用寫固定問卷」很輕鬆，但 Mason (p. 67) 提醒小安：<strong>質性訪談其實比結構化問卷更耗心神</strong>。因為你必須在現場同時扮演「智囊」與「社交主持人」，靠快速心智推理<span class="term term-m">臨場思考（think on your feet）</span>——既要讓對話流暢自然，又要確保每一分鐘都緊扣研究謎題。
+          </p>
+          <p>
+            為此，Mason (Fig 4.1 &amp; 4.2) 設計了一套<strong>「由大拆小、兩度反向核對」的 7 步驟規劃法</strong>：先把<span class="term term-m">大研究問題（Big RQs）</span>拆成<span class="term term-m">小研究問題（Mini RQs）</span>，再發想成靈活的<span class="term term-m">訪談主題（Topics）</span>。接著迎來最關鍵的 <strong>Step 4「雙向交叉核對（Cross-reference）」</strong>——反向檢查每個主題是否真的能回答大問題，刪掉無關閒聊！通過核對後，不寫逐字稿腳本，而是做成<strong>兩套索引卡（Step 5 鬆散結構）</strong>：一張可彈性跳序的「主流程卡」，搭配數張「非線性主題速記卡」；再補上每位受訪者必問的 <strong>Step 6 標準化段落</strong>（如保密承諾與基本背景），最後做 <strong>Step 7 最終核對</strong>。
+          </p>
+          <p>
+            另一頭，小安的線上田野也有清楚的推進節奏——Kozinets (Fig 4.1, p. 61) 將網路民族誌濃縮為 <strong>5 步驟流程</strong>：先<strong>定義研究問題與場域</strong> → <strong>辨識與選擇社群（Entrée 準備）</strong> → 進入社群<strong>沉浸式參與觀察並落實倫理</strong> → <strong>反覆迭代分析與詮釋</strong> → 最後<strong>撰寫報告與理論意涵</strong>。兩邊路線圖合起來，小安終於帶著「有彈性的紀律」正式出發！
+          </p>
+        </div>
+      </article>
+
+      <!-- Practice 4 & 5 -->
+      <div class="sketch-box p-6 space-y-6 bg-[var(--paper-card)]">
+        <!-- Practice 4: Mason 7-step drag & order -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--terracotta-soft)] font-bold">✏️ 學完馬上練 · 演練 4</span>
+              <h3 class="font-hand text-lg font-bold mt-1">拖曳排序：親手把 Mason 的 7 步驟規劃排回正確順序！</h3>
+              <p class="text-xs text-[var(--ink-muted)]">拖曳卡片或點 ↑ / ↓ 調整順序，排好按「檢查排序」（秘訣：兩次交叉核對各放在哪？）。</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-shuffle-mason" class="sketch-btn px-2.5 py-1 text-xs bg-[var(--paper-bg)]">↻ 重洗</button>
+              <button id="btn-check-mason" class="sketch-btn px-3.5 py-1 text-xs font-bold bg-[var(--sage-soft)]">✓ 檢查排序</button>
+            </div>
+          </div>
+
+          <div id="mason-order-list" class="space-y-2"></div>
+          <div id="mason-order-feedback" class="hidden sketch-box-soft p-3 text-xs bg-[var(--paper-bg)]"></div>
+        </div>
+
+        <hr class="border-dashed border-[var(--line-pencil)]"/>
+
+        <!-- Practice 5: Step 4 Cross-Ref + Kozinets 5-step -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--sage-soft)] font-bold">✏️ 實戰快篩 · 演練 5</span>
+              <h3 class="font-hand text-lg font-bold mt-1">幫小安做 Step 4 反向核對 ＋ 排好 Kozinets 5 步驟</h3>
+            </div>
+            <span id="p5-badge" class="text-xs font-mono font-bold px-2.5 py-1 sketch-pill bg-[var(--paper-bg)]">核對 0 / 3</span>
+          </div>
+
+          <div id="crossref-list" class="space-y-2"></div>
+
+          <div class="pt-3 border-t border-dashed border-[var(--line-pencil)] space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-bold">🧩 順手排好 Kozinets Fig 4.1 網路民族誌 5 步驟：</span>
+              <button id="btn-check-koz5" class="sketch-btn px-3 py-1 text-xs bg-[var(--slate-soft)] font-bold">✓ 檢查 5 步驟</button>
+            </div>
+            <div id="koz5-list" class="grid sm:grid-cols-5 gap-2"></div>
+            <div id="koz5-feedback" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--paper-bg)] border border-dashed border-[var(--line-ink)]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4 ==================== -->
+    <section id="stage-3" class="stage-panel space-y-6">
+      <article class="sketch-box washi-tape p-6 md:p-8 space-y-5">
+        <div class="p-3 rounded-lg bg-[var(--paper-tint)] border-l-4 border-[var(--slate)] text-xs text-[var(--ink-muted)]">
+          <strong>🔗 承接第 3 幕：</strong>小安帶著雙卡系統與 5 步驟藍圖，正式潛入人氣最高的匿名家庭論壇。沒想到才觀察三天，她就發現螢幕後面的互動規則，跟在客廳泡茶聊天完全是兩個世界……
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--slate-soft)] font-bold">第 4 幕 · 進入數位田野的 4A 震撼</span>
+          <span class="text-xs text-[var(--ink-muted)]">對應 Kozinets Ch.4 (pp. 68–72)</span>
+        </div>
+
+        <h2 class="font-hand text-2xl md:text-3xl font-bold leading-snug">
+          當田野搬到螢幕後：小安撞見的四個數位奇觀（4A）
+        </h2>
+
+        <div class="story-prose">
+          <p>
+            為什麼不能把線下民族誌的筆記法直接照搬到網路上？Kozinets (pp. 68–72) 透過小安在論壇撞見的四個現象，歸納出電腦中介田野獨有的 <strong>4A 特性</strong>——每一項都同時帶來「解放」與「限制」：
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-3.5 my-4 text-sm">
+            <div class="sketch-box-soft p-4 bg-[var(--slate-soft)]/30 space-y-1">
+              <div class="font-hand font-bold text-base">① Alteration（媒介化改變）</div>
+              <p class="text-xs text-[var(--ink-main)] mb-0">
+                就像 19 世紀鐵路徹底改寫人類的主觀時空感（Schivelbusch, 1986），網路也改變了互動節奏：聊天室有<strong>時間差（time lag）</strong>，論壇討論則被拉長且碎片化，還演化出表情符號、縮寫等新文化規範，讓人更能策略性修飾自我呈現。
+              </p>
+            </div>
+            <div class="sketch-box-soft p-4 bg-[var(--plum-soft)]/35 space-y-1">
+              <div class="font-hand font-bold text-base">② Anonymity（匿名與化名）</div>
+              <p class="text-xs text-[var(--ink-main)] mb-0">
+                《紐約客》經典漫畫說「在網路上，沒人知道你是一隻狗」（Steiner, 1993）；Turkle (1995) 也記錄過年輕男性同時開多個視窗扮演不同性別。匿名性讓網友敢揭露線下禁忌的真心話，卻也讓小安根本無法確定對方自稱的年齡性別是真是假！
+              </p>
+            </div>
+            <div class="sketch-box-soft p-4 bg-[var(--sage-soft)]/35 space-y-1">
+              <div class="font-hand font-bold text-base">③ Accessibility（近用性與公私混合）</div>
+              <p class="text-xs text-[var(--ink-main)] mb-0">
+                源自駭客與學術圈「資訊應自由」的平等精神，任何人都能瞬間跨國聚集（但也依語言、興趣自然分化成小圈子）。最微妙的是它造就了<strong>公私混合場域（public–private hybrid）</strong>：網友窩在自家臥室裡，卻踏上全球聚光燈，引發罕見的「展演」與「窺視」動態。
+              </p>
+            </div>
+            <div class="sketch-box-soft p-4 bg-[var(--ochre-soft)]/35 space-y-1">
+              <div class="font-hand font-bold text-base">④ Archiving（自動存檔）</div>
+              <p class="text-xs text-[var(--ink-main)] mb-0">
+                實體田野裡沒記下來的對話轉瞬即逝，但網路是<strong>持久世界（persistent world）</strong>。Wayback Machine 與搜尋引擎自動保存一切，對話發聲當下就化為可檢索的<strong>文本痕跡（artifactual textual traces, Jones 1999）</strong>，讓文本分析大放異彩。
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Practice 6: 4A Hand-Drawn SVG Matching -->
+      <div class="sketch-box p-6 space-y-4 bg-[var(--paper-card)]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--sage-soft)] font-bold">✏️ 學完馬上練 · 演練 6</span>
+            <h3 class="font-hand text-xl font-bold mt-1">手繪連連看：把 4A 連到對應的現場奇觀與經典文獻！</h3>
+            <p class="text-xs text-[var(--ink-muted)]">先點左側一個 <strong>A 卡片</strong>，再點右側對應的<strong>現象卡</strong>即可畫出手繪弧線（連錯會溫和提示）。</p>
+          </div>
+          <span id="p6-badge" class="text-xs font-mono font-bold px-3 py-1 sketch-pill bg-[var(--paper-bg)]">已連線 0 / 4</span>
+        </div>
+
+        <div id="match-hint" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-dashed border-[var(--terracotta)]"></div>
+
+        <div id="match-arena" class="relative grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
+          <div id="match-left" class="md:col-span-4 space-y-3 z-10"></div>
+          <div id="match-mobile-status" class="md:hidden hidden text-xs px-3 py-2 rounded-lg bg-[var(--ochre-soft)] border border-[var(--line-ink)] font-medium text-center"></div>
+          <div class="hidden md:block md:col-span-3 h-full relative min-h-[260px]">
+            <svg id="match-svg" class="absolute inset-0 w-full h-full overflow-visible pointer-events-none"></svg>
+          </div>
+          <div id="match-right" class="md:col-span-4 space-y-3 z-10"></div>
+        </div>
+
+        <div id="match-unlock" class="hidden sketch-box p-4 bg-[var(--ochre-soft)]/50 text-xs sm:text-sm">
+          <span class="ink-stamp text-xs text-[var(--sage)] mr-2">✓ 演練 6 通關</span>
+          <strong>4A 全數掌握！</strong>現在小安手上有滿滿的「面對面錄音檔」與「論壇存檔紀錄」，準備回到書桌分析——但下一幕她立刻發現，<strong>光把錄音轉成逐字稿，根本不等於完成資料蒐集！</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5 ==================== -->
+    <section id="stage-4" class="stage-panel space-y-6">
+      <article class="sketch-box washi-tape p-6 md:p-8 space-y-5">
+        <div class="p-3 rounded-lg bg-[var(--paper-tint)] border-l-4 border-[var(--terracotta)] text-xs text-[var(--ink-muted)]">
+          <strong>🔗 承接第 4 幕：</strong>小安完成了面對面訪談（現場還一度被受訪者家裡對著麥克風狂抓癢的狗分心！），也抓回了論壇存檔。她以為把錄音檔全部轉成逐字稿就大功告成了……
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--terracotta-soft)] font-bold">第 5 幕 · 把現場變成資料的「三副眼鏡」</span>
+          <span class="text-xs text-[var(--ink-muted)]">對應 Mason Ch.4 (pp. 75–79)</span>
+        </div>
+
+        <h2 class="font-hand text-2xl md:text-3xl font-bold leading-snug">
+          錄音檔與逐字稿都不是客觀真相，你打算戴哪一副眼鏡讀它？
+        </h2>
+
+        <div class="story-prose">
+          <p>
+            Mason (pp. 76–77) 給小安上了一堂震撼課：<strong>不要過度迷信錄音、錄影與逐字稿！</strong>攝影機拍不到鏡頭背後發生的事，轉錄逐字稿時你已經主觀決定了「哪些語氣詞要寫、停頓要不要標」。因此，所有紀錄都只是現場的<span class="term term-m">「部分重建（Partial Reconstructions）」</span>。除了文字，訪員的田野筆記、肢體情緒，甚至請受訪者畫出的「家族親屬認知地圖（視覺素材）」，通通都可以算作資料！
+          </p>
+          <p>
+            面對同一段訪談對話——例如受訪者沉默 4 秒後淡淡地說：<em>「就是我爸走之前很自然地把鑰匙給大哥……反正家裡的事嘛」</em>——Mason (p. 78) 教小安戴上<strong>三副不同的分析眼鏡</strong>：
+          </p>
+          <div class="grid md:grid-cols-3 gap-3 my-3 text-xs">
+            <div class="sketch-box-soft p-3.5 bg-[var(--slate-soft)]/35">
+              <strong class="font-hand text-sm">📝 Literal（字面讀法）</strong><br/>
+              緊盯精確字詞、對話輪替順序、4 秒沉默與語氣形式（常與俗民方法論連結）。
+            </div>
+            <div class="sketch-box-soft p-3.5 bg-[var(--sage-soft)]/35">
+              <strong class="font-hand text-sm">🔍 Interpretive（詮釋讀法）</strong><br/>
+              讀出言外之意！從「很自然地」推論背後未明言的長子繼承規範與家族和諧壓力。
+            </div>
+            <div class="sketch-box-soft p-3.5 bg-[var(--terracotta-soft)]/35">
+              <strong class="font-hand text-sm">🪞 Reflexive（反思讀法）</strong><br/>
+              把鏡頭轉回自己！檢視訪員剛剛的提問、立場與互動介面，如何共同塑造了對方的回答。
+            </div>
+          </div>
+          <p class="text-xs text-[var(--ink-muted)]">
+            📌 <strong>同場加映：Mason 的訪談現場五力（p. 75）</strong>——為了讓事後有好資料可讀，現場必須練就：① 真正傾聽（別因開著錄音機就放空）② 記住 20 分鐘前說過的話 ③ 拿捏說與聽的平衡 ④ 捕捉非語言情緒 ⑤ 穩住設備與突發干擾（蜜蜂、電話、抓癢的狗）。
+          </p>
+        </div>
+      </article>
+
+      <!-- Practice 7: 3 Ways of Reading Drag & Sort -->
+      <div class="sketch-box p-6 space-y-4 bg-[var(--paper-card)]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--sage-soft)] font-bold">✏️ 學完馬上練 · 演練 7</span>
+            <h3 class="font-hand text-xl font-bold mt-1">三箱拖曳分類：小安的 6 則分析筆記，分別戴了哪一副眼鏡？</h3>
+            <p class="text-xs text-[var(--ink-muted)]">拖曳筆記卡（或點擊卡片 → 點擊箱子）放進對應的讀法箱！</p>
+          </div>
+          <span id="p7-badge" class="text-xs font-mono font-bold px-3 py-1 sketch-pill bg-[var(--paper-bg)]">0 / 6</span>
+        </div>
+
+        <div id="lens-pool" class="flex flex-wrap gap-2 min-h-[50px]"></div>
+        <div id="lens-selected-banner" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--ochre-soft)] border border-[var(--line-ink)] font-medium"></div>
+        <div id="lens-hint" class="hidden text-xs px-3 py-2 rounded-lg bg-[var(--terracotta-soft)] border border-dashed border-[var(--terracotta)]"></div>
+
+        <div class="grid md:grid-cols-3 gap-3">
+          <div data-bucket="literal" class="lens-bucket drop-zone sketch-box p-3.5 bg-[var(--slate-soft)]/35 min-h-[135px] space-y-2">
+            <div class="font-hand font-bold text-sm">📝 Literal 字面</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div data-bucket="interpretive" class="lens-bucket drop-zone sketch-box p-3.5 bg-[var(--sage-soft)]/35 min-h-[135px] space-y-2">
+            <div class="font-hand font-bold text-sm">🔍 Interpretive 詮釋</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+          <div data-bucket="reflexive" class="lens-bucket drop-zone sketch-box p-3.5 bg-[var(--terracotta-soft)]/35 min-h-[135px] space-y-2">
+            <div class="font-hand font-bold text-sm">🪞 Reflexive 反思</div>
+            <div class="bucket-items space-y-1.5"></div>
+          </div>
+        </div>
+
+        <div id="lens-unlock" class="hidden sketch-box p-4 bg-[var(--ochre-soft)]/50 text-xs sm:text-sm">
+          <span class="ink-stamp text-xs text-[var(--sage)] mr-2">✓ 演練 7 通關</span>
+          資料分析架構到位了！但就在論文即將收尾前，小安接連碰上最棘手的<strong>「倫理與知情同意風暴」</strong>——進入最終幕，陪她做出關鍵道德抉擇並帶走你的精華小抄！
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 6: ETHICS + SYNTHESIS + CHEAT SHEET ==================== -->
+    <section id="stage-5" class="stage-panel space-y-6">
+      <article class="sketch-box washi-tape p-6 md:p-8 space-y-5">
+        <div class="p-3 rounded-lg bg-[var(--paper-tint)] border-l-4 border-[var(--plum)] text-xs text-[var(--ink-muted)]">
+          <strong>🔗 承接第 5 幕：</strong>技術與分析都搞定了，但小安發現最難的其實是「人」——受訪者因為信任而過度揭露創傷、強勢長輩反客為主、關掉錄音機後的悄悄話，以及論壇公開貼文的引用界線……
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--plum-soft)] font-bold">第 6 幕 · 倫理紅線與全盤收束</span>
+          <span class="text-xs text-[var(--ink-muted)]">對應 Mason (pp. 79–83) × Kozinets (pp. 70–72)</span>
+        </div>
+
+        <h2 class="font-hand text-2xl md:text-3xl font-bold leading-snug">
+          簽了知情同意書就沒事了嗎？研究者的最後一道防線
+        </h2>
+
+        <div class="story-prose">
+          <p>
+            Mason (pp. 79–82) 點出質性研究最容易被輕忽的倫理陷阱：首先，因為訪談氣氛溫暖融洽，受訪者常會說出超出自己原本意願的私密創傷，研究者必須對<strong>「你讓受訪者說了什麼（What you 'let' them tell you）」</strong>負責，切忌越界把訪談變成<span class="term term-m">治療性會面（Therapeutic encounter）</span>。其次，別以為權力永遠掌握在訪員手裡——面對強勢菁英或安全風險時，權力會<strong>多向反轉</strong>，但這不代表你可以放棄倫理底線。
+          </p>
+          <p>
+            最發人深省的是對<span class="term term-m">知情同意（Informed Consent）</span>的反思：同意其實包含五層（參與/退出、資料範圍含非語言與 off-the-record、詮釋分析權、發表權、歸檔轉交他人），根本不可能在訪談前一次「完全告知」。正如 Murphy &amp; Dingwall (2001) 批判的，制式簽名有時更像保護研究者免於訴訟的工具，甚至簽名本身就可能危及匿名性！而回到 Kozinets 的線上田野，論壇雖然公開且自動存檔（Accessibility + Archiving），但「公私混合」的特性依然要求我們謹慎對待發文者的隱私與身分真偽。
+          </p>
+        </div>
+      </article>
+
+      <!-- Practice 8: 6 Field Dilemmas RPG -->
+      <div class="sketch-box p-6 space-y-4 bg-[var(--paper-card)]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--plum-soft)] font-bold">✏️ 最終實戰 · 演練 8</span>
+            <h3 class="font-hand text-xl font-bold mt-1">替小安化解 6 個田野兩難（答錯會給原書線索，零壓力重試）</h3>
+          </div>
+          <span id="quiz-score" class="text-xs font-mono font-bold px-3 py-1 sketch-pill bg-[var(--sage-soft)]">已化解 0 / 6</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="scenario-pills"></div>
+        <div id="scenario-stage" class="sketch-box-soft p-5 bg-[var(--paper-bg)] space-y-3.5"></div>
+      </div>
+
+      <!-- Synthesis Comparison Table -->
+      <div class="sketch-box p-6 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-hand text-xl font-bold">🗺️ 全劇終總覽：Mason 質性訪談 × Kozinets 網路民族誌對照</h3>
+          <button id="btn-toggle-all-compare" class="sketch-btn px-3 py-1 text-xs bg-[var(--paper-card)]">展開全部維度</button>
+        </div>
+        <div id="compare-tabs" class="flex flex-wrap gap-2"></div>
+        <div id="compare-content" class="space-y-3"></div>
+      </div>
+
+      <!-- Cheat Sheet Generator -->
+      <div class="sketch-box washi-tape p-6 md:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-hand text-xl font-bold">📋 個人化學習小抄產生器（Cheat Sheet）</h3>
+            <p class="text-xs text-[var(--ink-muted)] mt-0.5">把整趟 6 幕故事的重點、對照表與你的兩難通關筆記打包帶走！</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button id="btn-copy-md" class="sketch-btn px-3 py-1.5 text-xs font-medium bg-[var(--sage-soft)]">📋 複製 Markdown</button>
+            <button id="btn-download-md" class="sketch-btn px-3 py-1.5 text-xs font-medium bg-[var(--terracotta-soft)]">⬇️ 下載 .md 小抄</button>
+            <button id="btn-print" class="sketch-btn px-3 py-1.5 text-xs font-medium bg-[var(--paper-card)]">🖨️ 列印 / 存 PDF</button>
+          </div>
+        </div>
+        <div id="cheatsheet-toggles" class="flex flex-wrap gap-2.5 text-xs"></div>
+        <div class="relative">
+          <pre id="cheatsheet-preview" class="sketch-box-soft p-4 bg-[var(--paper-bg)] text-xs font-mono whitespace-pre-wrap max-h-96 overflow-y-auto leading-relaxed"></pre>
+          <div id="copy-toast" class="hidden absolute top-3 right-3 px-3 py-1 sketch-pill bg-[var(--sage)] text-white text-xs font-medium shadow">已複製到剪貼簿！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Prev/Next Navigation -->
+    <div class="flex items-center justify-between pt-2 pb-10 no-print">
+      <button id="btn-prev" class="sketch-btn px-4 py-2 text-sm bg-[var(--paper-card)] disabled:opacity-40 disabled:cursor-not-allowed">← 上一幕</button>
+      <div id="next-story-hint" class="text-xs text-[var(--ink-muted)] hidden sm:block"></div>
+      <button id="btn-next" class="sketch-btn px-4 py-2 text-sm bg-[var(--ochre-soft)] font-medium disabled:opacity-40 disabled:cursor-not-allowed">下一幕 →</button>
+    </div>
+  </main>
+
+  <script>
+    // ==================== STATE ====================
+    const STAGES = [
+      { id: 0, label: "第1幕 破題與共構", nextHint: "下一幕：當面不敢說真話？進軍線上田野 →" },
+      { id: 1, label: "第2幕 線上vs線下", nextHint: "下一幕：決定混合設計後，出發前怎麼規劃？ →" },
+      { id: 2, label: "第3幕 出征藍圖", nextHint: "下一幕：踏入論壇後撞見的 4A 奇觀 →" },
+      { id: 3, label: "第4幕 數位田野4A", nextHint: "下一幕：帶著錄音與存檔回家，怎麼讀出真相？ →" },
+      { id: 4, label: "第5幕 三副解讀眼鏡", nextHint: "下一幕：最終考驗——倫理紅線與全盤收束 →" },
+      { id: 5, label: "第6幕 倫理與小抄", nextHint: "已抵達最終幕！別忘了匯出你的個人小抄" }
+    ];
+
+    const STORAGE_KEY = "fieldwork_hbr_guide_v1::" + location.pathname;
+
+    function createDefaultState() {
+      return {
+        stage: 0,
+        darkMode: false,
+        cleared: { p1: false, p2: false, p3: false, p4: false, p5: false, p6: false, p7: false, p8: false },
+        flawsFound: new Set(),
+        commPlaced: {},
+        commSelected: null,
+        kozinetsSliders: { s1: 50, s2: 50, s3: 50 },
+        masonOrder: [3, 0, 5, 1, 6, 2, 4],
+        crossRefDone: {},
+        koz5Order: [2, 0, 4, 1, 3],
+        koz5Ok: false,
+        matchSelectedLeft: null,
+        matchPairs: {},
+        lensPlaced: {},
+        lensSelected: null,
+        activeScenario: 0,
+        scenarioSolved: {},
+        compareDim: 0,
+        compareAll: false,
+        cheatOptions: { story: true, mason: true, kozinets: true, compare: true, dilemmas: true, refs: true }
+      };
+    }
+
+    const state = createDefaultState();
+
+    function serializeState() {
+      return {
+        stage: state.stage,
+        darkMode: state.darkMode,
+        cleared: state.cleared,
+        flawsFound: Array.from(state.flawsFound),
+        commPlaced: state.commPlaced,
+        kozinetsSliders: state.kozinetsSliders,
+        masonOrder: state.masonOrder,
+        crossRefDone: state.crossRefDone,
+        koz5Order: state.koz5Order,
+        koz5Ok: state.koz5Ok,
+        matchPairs: state.matchPairs,
+        lensPlaced: state.lensPlaced,
+        activeScenario: state.activeScenario,
+        scenarioSolved: state.scenarioSolved,
+        compareDim: state.compareDim,
+        compareAll: state.compareAll,
+        cheatOptions: state.cheatOptions
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState()));
+        const stEl = document.getElementById("save-status-text");
+        if (stEl) stEl.textContent = "✓ 已自動存檔";
+      } catch (e) {
+        const stEl = document.getElementById("save-status-text");
+        if (stEl) stEl.textContent = "⚠ 本機存檔受限";
+      }
+    }
+
+    function applyLoadedState(saved) {
+      if (!saved || typeof saved !== "object") return;
+      const def = createDefaultState();
+      Object.assign(state, def, saved);
+      state.cleared = Object.assign({}, def.cleared, saved.cleared || {});
+      state.kozinetsSliders = Object.assign({}, def.kozinetsSliders, saved.kozinetsSliders || {});
+      state.cheatOptions = Object.assign({}, def.cheatOptions, saved.cheatOptions || {});
+      state.flawsFound = new Set(Array.isArray(saved.flawsFound) ? saved.flawsFound : []);
+      state.commSelected = null;
+      state.lensSelected = null;
+      state.matchSelectedLeft = null;
+      if (state.stage < 0 || state.stage >= STAGES.length) state.stage = 0;
+
+      // Sync theme & sliders & solved scenario feedback
+      document.documentElement.classList.toggle("dark-sketch", Boolean(state.darkMode));
+      document.getElementById("theme-toggle").textContent = state.darkMode ? "☀ 暖色紙" : "☾ 夜讀紙";
+      ["s1", "s2", "s3"].forEach(k => {
+        const el = document.getElementById("slider-" + k);
+        if (el) el.value = state.kozinetsSliders[k];
+      });
+      Object.keys(scenarioLastMsg).forEach(k => delete scenarioLastMsg[k]);
+      SCENARIOS.forEach(sc => {
+        if (state.scenarioSolved[sc.id]) {
+          scenarioLastMsg[sc.id] = sc.options.find(o => o.ok);
+        }
+      });
+    }
+
+    function loadState() {
+      // 1. Check URL Hash first (#s=...)
+      const m = location.hash.match(/#s=([^&]+)/);
+      if (m) {
+        try {
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+          applyLoadedState(parsed);
+          saveState();
+          return;
+        } catch (e) {}
+      }
+      // 2. Fallback to localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyLoadedState(JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function showSaveToast(msg) {
+      const t = document.getElementById("save-toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2200);
+    }
+
+    function markCleared(k) {
+      if (!state.cleared[k]) {
+        state.cleared[k] = true;
+        updateProgress();
+        saveState();
+      }
+    }
+    function updateProgress() {
+      const vals = Object.values(state.cleared);
+      const done = vals.filter(Boolean).length;
+      document.getElementById("global-progress-bar").style.width = Math.round((done / vals.length) * 100) + "%";
+      document.getElementById("global-progress-text").textContent = `${done}/${vals.length}`;
+    }
+
+    // ==================== NAVIGATION ====================
+    function renderNav(shouldScroll = true) {
+      let activeBtn = null;
+      document.querySelectorAll(".nav-tab").forEach((btn, idx) => {
+        btn.textContent = STAGES[idx].label;
+        if (idx === state.stage) {
+          btn.style.backgroundColor = "var(--ink-main)";
+          btn.style.color = "var(--paper-bg)";
+          btn.style.fontWeight = "700";
+          activeBtn = btn;
+        } else {
+          btn.style.backgroundColor = "var(--paper-card)";
+          btn.style.color = "var(--ink-main)";
+          btn.style.fontWeight = "400";
+        }
+      });
+      if (activeBtn && activeBtn.scrollIntoView) {
+        activeBtn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+      }
+      document.querySelectorAll(".stage-panel").forEach((el, idx) => el.classList.toggle("active", idx === state.stage));
+      document.getElementById("btn-prev").disabled = state.stage === 0;
+      document.getElementById("btn-next").disabled = state.stage === STAGES.length - 1;
+      document.getElementById("next-story-hint").textContent = STAGES[state.stage].nextHint;
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (state.stage === 3) setTimeout(drawMatchLines, 50);
+      if (state.stage === 5) renderCheatSheet();
+      saveState();
+    }
+
+    document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => { state.stage = Number(btn.dataset.stage); renderNav(); }));
+    document.getElementById("btn-prev").addEventListener("click", () => { if (state.stage > 0) { state.stage--; renderNav(); } });
+    document.getElementById("btn-next").addEventListener("click", () => { if (state.stage < STAGES.length - 1) { state.stage++; renderNav(); } });
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key === "ArrowRight" && state.stage < STAGES.length - 1) { state.stage++; renderNav(); }
+      if (e.key === "ArrowLeft" && state.stage > 0) { state.stage--; renderNav(); }
+    });
+    document.getElementById("theme-toggle").addEventListener("click", e => {
+      state.darkMode = document.documentElement.classList.toggle("dark-sketch");
+      e.target.textContent = state.darkMode ? "☀ 暖色紙" : "☾ 夜讀紙";
+      saveState();
+      if (state.stage === 3) setTimeout(drawMatchLines, 50);
+    });
+    window.addEventListener("resize", () => { if (state.stage === 3) drawMatchLines(); });
+
+    // Save Popover Controls
+    const savePopover = document.getElementById("save-popover");
+    document.getElementById("btn-save-menu").addEventListener("click", e => {
+      e.stopPropagation();
+      savePopover.classList.toggle("hidden");
+    });
+    document.addEventListener("click", e => {
+      if (!savePopover.contains(e.target) && e.target.id !== "btn-save-menu") {
+        savePopover.classList.add("hidden");
+      }
+    });
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(serializeState(), null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fieldwork_guide_progress.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showSaveToast("✓ 已匯出進度檔！");
+    });
+    document.getElementById("btn-import-json").addEventListener("click", () => {
+      document.getElementById("input-import-json").click();
+    });
+    document.getElementById("input-import-json").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyLoadedState(JSON.parse(reader.result));
+          saveState();
+          renderAll(false);
+          showSaveToast("✓ 已成功載入進度！");
+        } catch {
+          showSaveToast("⚠ 檔案格式不正確");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+    document.getElementById("btn-copy-link").addEventListener("click", async () => {
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(serializeState()))));
+      try { history.replaceState(null, "", "#s=" + b64); } catch (e) {}
+      const shareUrl = location.href.split("#")[0] + "#s=" + b64;
+      try { await navigator.clipboard.writeText(shareUrl); } catch {
+        const ta = document.createElement("textarea"); ta.value = shareUrl; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      showSaveToast("✓ 已複製含進度連結！");
+    });
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (!confirm("確定要清空所有閱讀與演練進度嗎？")) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      applyLoadedState(createDefaultState());
+      document.getElementById("flaw-unlock").classList.add("hidden");
+      document.getElementById("mason-order-feedback").classList.add("hidden");
+      document.getElementById("koz5-feedback").classList.add("hidden");
+      document.getElementById("match-unlock").classList.add("hidden");
+      document.getElementById("lens-unlock").classList.add("hidden");
+      renderAll(false);
+      showSaveToast("✓ 進度已重置");
+    });
+
+    function setupBuckets(selector, cb) {
+      document.querySelectorAll(selector).forEach(zone => {
+        zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("drag-over"); });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", e => {
+          e.preventDefault(); zone.classList.remove("drag-over");
+          const id = e.dataTransfer.getData("text/plain");
+          if (id) cb(id, zone.dataset.bucket);
+        });
+        zone.addEventListener("click", () => cb(null, zone.dataset.bucket));
+      });
+    }
+
+    // ==================== PRACTICE 1: TRANSCRIPT SPOT-THE-FLAW ====================
+    const FLAW_LINES = [
+      { id: "f1", speaker: "小安（訪員）", text: "「請問你『一般而言』對遺產分配有什麼抽象原則？如果明天突然中樂透，你會怎麼分？」", flaw: true, label: "地雷 1：挖掘式抽象假設題 (p. 64)", explain: "對！這就是把訪談當『挖礦』。Mason 指出知識是情境化的，應該問具體親身經驗而非抽象假設。" },
+      { id: "f2", speaker: "受訪者", text: "「這很難抽象說耶……像前年我爸住院時，家裡確實為了老房子吵過一次。」", flaw: false, okMsg: "這句是受訪者拋出的真實情境線索，是超棒的切入點，沒踩雷！" },
+      { id: "f3", speaker: "小安（訪員）", text: "「那次是不是你大哥太自私、把妹妹排除在外，才讓你覺得很不公平？」", flaw: true, label: "地雷 2：價值預設與強烈誘導 (pp. 65, 78)", explain: "抓到了！直接塞入『自私』、『不公平』會引導對方進入防衛，這是缺乏反思性（reflexivity）的提問。" },
+      { id: "f4", speaker: "受訪者", text: "「（眼眶泛紅）其實不只房子，我從小就覺得家裡重男輕女，想到就睡不好……」", flaw: false, okMsg: "這是受訪者在互動中產生的真實情緒，關鍵在下一句小安怎麼接！" },
+      { id: "f5", speaker: "小安（訪員）", text: "「沒關係你哭出來！我們先不訪談了，我今天來幫你好好做心理分析、療癒你的原生家庭創傷。」", flaw: true, label: "地雷 3：越界成「類心理諮商」 (pp. 67, 80)", explain: "精準！這踩中 Mason 警告的 therapeutic encounter 陷阱——研究者不應越界扮演心理諮商師。" },
+      { id: "f6", speaker: "小安（修正版）", text: "「謝謝你願意說這些。我們先暫停錄音喝口水，這段要不要保留或換話題，完全由你決定。」", flaw: false, okMsg: "這句是滿分示範！顧及了對方的界線與自主權。" }
+    ];
+
+    function renderFlaws() {
+      document.getElementById("flaw-transcript").innerHTML = FLAW_LINES.map(l => {
+        const found = state.flawsFound.has(l.id);
+        return `
+          <button onclick="clickFlaw('${l.id}')" class="w-full text-left p-3.5 sketch-btn transition-all ${found ? 'bg-[var(--terracotta-soft)] border-[var(--terracotta)]' : 'bg-[var(--paper-bg)]'}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="text-xs sm:text-sm"><strong>${l.speaker}：</strong><span class="${found ? 'underline decoration-wavy decoration-[var(--terracotta)]' : ''}">${l.text}</span></div>
+              ${found ? `<span class="shrink-0 text-[11px] px-2 py-0.5 sketch-pill bg-[var(--paper-card)] text-[var(--terracotta)] font-bold">🎯 ${l.label}</span>` : `<span class="shrink-0 text-[11px] text-[var(--ink-light)]">點此檢驗</span>`}
+            </div>
+            ${found ? `<p class="mt-2 pt-2 border-t border-dashed border-[var(--terracotta)]/50 text-xs">${l.explain}</p>` : ''}
+          </button>
+        `;
+      }).join("");
+      const cnt = state.flawsFound.size;
+      document.getElementById("p1-badge").textContent = cnt === 3 ? "✓ 全部揪出 (3/3)" : `已揪出 ${cnt} / 3`;
+      if (cnt === 3) {
+        document.getElementById("flaw-unlock").classList.remove("hidden");
+        markCleared("p1");
+      }
+    }
+    window.clickFlaw = function(id) {
+      const l = FLAW_LINES.find(x => x.id === id);
+      const fb = document.getElementById("flaw-feedback");
+      if (l.flaw) { state.flawsFound.add(id); fb.classList.add("hidden"); saveState(); }
+      else { fb.innerHTML = `<strong>💡 這句沒踩雷：</strong>${l.okMsg}（再找找<strong>小安的提問</strong>！）`; fb.classList.remove("hidden"); }
+      renderFlaws();
+    };
+
+    // ==================== PRACTICE 2: ONLINE COMMUNITIES BUCKETS ====================
+    const COMM_ITEMS = [
+      { id: "k1", text: "Baym (1999) 肥皂劇論壇的內部社群文化", bucket: "online_comm", hint: "提示：研究焦點直接就是『那個線上論壇本身』！" },
+      { id: "k2", text: "新手進入線上嗜好社群的社會化與角色規範", bucket: "online_comm", hint: "提示：這是完全誕生在電腦中介社群裡的線上現象！" },
+      { id: "k3", text: "Markham (1998) 探索「活在線上空間」的經驗意義", bucket: "online_comm", hint: "提示：聚焦線上空間本身的文化意義，可做純網路民族誌！" },
+      { id: "k4", text: "Kozinets (2001) Star Trek 迷文化與商業替代意義", bucket: "comm_online", hint: "提示：Star Trek 迷文化遠超出網路，線上只是其中一扇窗！" },
+      { id: "k5", text: "Campbell (2006) 透過線上光頭黨理解整體種族主義", bucket: "comm_online", hint: "提示：焦點是廣泛線下種族主義現象，須結合其他方法！" },
+      { id: "k6", text: "小安的題目：透過匿名論壇研究「當代家庭遺產協商」", bucket: "comm_online", hint: "提示：家庭繼承發生在真實客廳與線下關係，論壇只是切入點之一！" }
+    ];
+
+    function renderCommBuckets() {
+      const pool = document.getElementById("comm-pool");
+      const unplaced = COMM_ITEMS.filter(x => !state.commPlaced[x.id]);
+      pool.innerHTML = unplaced.length ? unplaced.map(x => `
+        <div draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${x.id}')" onclick="selectComm('${x.id}')"
+          class="drag-card sketch-btn px-3 py-2 text-xs bg-[var(--paper-bg)] ${state.commSelected === x.id ? 'selected-pick' : ''}">
+          ✋ ${x.text}
+        </div>
+      `).join("") : `<div class="text-xs text-[var(--sage)] font-bold">✓ 全部 6 個案例分類通關！你完全分清了純網路與混合研究的界線。</div>`;
+
+      const banner = document.getElementById("comm-selected-banner");
+      if (state.commSelected) {
+        const picked = COMM_ITEMS.find(x => x.id === state.commSelected);
+        banner.textContent = `👇 已選取「${picked.text}」，請點選下方對應的箱子放入`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".comm-bucket").forEach(zone => {
+        const b = zone.dataset.bucket;
+        zone.classList.toggle("ready-target", Boolean(state.commSelected));
+        const items = COMM_ITEMS.filter(x => state.commPlaced[x.id] === b);
+        zone.querySelector(".bucket-items").innerHTML = items.map(x => `<div class="p-2 rounded bg-[var(--paper-card)] border border-[var(--line-pencil)] text-[11px]">✓ ${x.text}</div>`).join("");
+      });
+      const done = Object.keys(state.commPlaced).length;
+      document.getElementById("p2-badge").textContent = done === 6 ? "✓ 通關 (6/6)" : `${done} / 6`;
+      if (done === 6) { document.getElementById("comm-hint").classList.add("hidden"); markCleared("p2"); }
+    }
+    window.selectComm = function(id) { state.commSelected = state.commSelected === id ? null : id; renderCommBuckets(); };
+    setupBuckets(".comm-bucket", (dragId, bucket) => {
+      const id = dragId || state.commSelected;
+      if (!id) return;
+      const item = COMM_ITEMS.find(x => x.id === id);
+      if (!item || state.commPlaced[id]) return;
+      const hintEl = document.getElementById("comm-hint");
+      if (item.bucket === bucket) { state.commPlaced[id] = bucket; state.commSelected = null; hintEl.classList.add("hidden"); saveState(); }
+      else { hintEl.textContent = "↺ 彈回提示：" + item.hint; hintEl.classList.remove("hidden"); state.commSelected = null; }
+      renderCommBuckets();
+    });
+
+    // ==================== PRACTICE 3: SPECTRUM SIMULATOR ====================
+    const KOZINETS_PRESETS = [
+      { name: "小安的家庭繼承研究", s1: 45, s2: 45, s3: 40 },
+      { name: "肥皂劇論壇 (Baym)", s1: 92, s2: 90, s3: 88 },
+      { name: "同房連線電玩少年", s1: 20, s2: 15, s3: 35 },
+      { name: "部落客說服策略", s1: 88, s2: 85, s3: 95 }
+    ];
+    document.getElementById("kozinets-presets").innerHTML = KOZINETS_PRESETS.map((p, i) => `
+      <button onclick="applyKozPreset(${i})" class="sketch-pill px-2.5 py-0.5 text-[11px] bg-[var(--paper-bg)] hover:bg-[var(--ochre-soft)]">${p.name}</button>
+    `).join("");
+
+    window.applyKozPreset = function(i) {
+      const p = KOZINETS_PRESETS[i];
+      state.kozinetsSliders = { s1: p.s1, s2: p.s2, s3: p.s3 };
+      ["s1", "s2", "s3"].forEach(k => document.getElementById("slider-" + k).value = p[k]);
+      markCleared("p3");
+      updateSpectrumUI();
+      saveState();
+    };
+    function updateSpectrumUI() {
+      const { s1, s2, s3 } = state.kozinetsSliders;
+      document.getElementById("val-s1").textContent = s1 + "%";
+      document.getElementById("val-s2").textContent = s2 + "%";
+      document.getElementById("val-s3").textContent = s3 + "%";
+      const score = Math.round((s1 + s2 + s3) / 3);
+      const pinX = 44 + (score / 100) * (316 - 44);
+      const pinY = 16 + (score / 100) * (144 - 16);
+      document.getElementById("spectrum-pin").setAttribute("transform", `translate(${pinX.toFixed(1)}, ${pinY.toFixed(1)})`);
+
+      let mode = "", badge = "", advice = "";
+      if (score <= 28) { mode = "Pure Ethnography（純實體為主）"; badge = "var(--terracotta-soft)"; advice = "高度依賴實體默會觀察或真實人口驗證，純線上資料會失真。"; }
+      else if (score >= 75) { mode = "Pure Netnography（純網路即可）"; badge = "var(--slate-soft)"; advice = "焦點直接屬於 Online Community，線上展演與文本已具完整理論生成力。"; }
+      else { mode = "Blended（線上線下混合設計）"; badge = "var(--ochre-soft)"; advice = "就像小安的研究！線上論壇揭露真心話，線下訪談補足真實家庭脈絡，兩者互補最強。"; }
+      document.getElementById("spectrum-result").innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <strong class="font-hand text-sm">推薦：${mode}</strong>
+          <span class="px-2 py-0.5 sketch-pill text-[11px] font-mono" style="background:${badge}">線上權重 ${score}%</span>
+        </div>
+        <div class="text-[var(--ink-muted)]">${advice}</div>
+      `;
+    }
+    ["s1", "s2", "s3"].forEach(k => document.getElementById("slider-" + k).addEventListener("input", e => {
+      state.kozinetsSliders[k] = Number(e.target.value);
+      markCleared("p3");
+      updateSpectrumUI();
+      saveState();
+    }));
+
+    // ==================== PRACTICE 4: MASON 7-STEP ORDER ====================
+    const MASON_7_STEPS = [
+      { id: 0, title: "列出「大研究問題」(Big Research Questions)", sub: "鎖定核心謎題：當代家庭如何協商遺產與照顧責任？" },
+      { id: 1, title: "拆解為「小研究問題」(Mini-Research Questions)", sub: "細分子題並編號（如：血親與姻親的界線？是否影響人生規劃？）" },
+      { id: 2, title: "發想「訪談主題與可能問法」(Interview Topics)", sub: "把想知道的事轉成適合在對話中切入的主題（不寫死腳本）" },
+      { id: 3, title: "第一次雙向交叉核對 (Cross-reference)", sub: "反向檢查：這些訪談主題真的能回答大研究問題嗎？" },
+      { id: 4, title: "設計「鬆散結構與索引卡」(Loose Format / Index Cards)", sub: "製作主流程卡＋非線性主題速記卡，保持臨場彈性" },
+      { id: 5, title: "決定「標準化段落」(Standardized Sections)", sub: "列出每位受訪者必問的基本背景與保密承諾說明" },
+      { id: 6, title: "最終交叉核對 (Final Cross-check)", sub: "終檢索引卡與標準化段落是否完整涵蓋所有關鍵主題" }
+    ];
+    let masonDragIdx = null;
+    function renderMasonOrder(checked = false) {
+      document.getElementById("mason-order-list").innerHTML = state.masonOrder.map((stepId, pos) => {
+        const s = MASON_7_STEPS[stepId];
+        let bg = "var(--paper-bg)", tag = "";
+        if (checked) {
+          if (stepId === pos) { bg = "var(--sage-soft)"; tag = `<span class="text-xs font-bold text-[var(--sage)]">✓ 正確</span>`; }
+          else { bg = "var(--terracotta-soft)"; tag = `<span class="text-xs font-bold text-[var(--terracotta)]">↺ 再調</span>`; }
+        }
+        return `
+          <div draggable="true" ondragstart="masonDragIdx=${pos}" ondragover="event.preventDefault()" ondrop="dropMasonOrder(${pos})"
+            class="drag-card sketch-box p-3 flex items-center justify-between gap-3" style="background:${bg}">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 sketch-pill bg-[var(--paper-card)] flex items-center justify-center text-xs font-mono font-bold shrink-0">${pos + 1}</span>
+              <div><div class="text-xs sm:text-sm font-bold">${s.title}</div><div class="text-[11px] text-[var(--ink-muted)]">${s.sub}</div></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${tag}
+              <button onclick="moveMason(${pos}, -1)" ${pos === 0 ? 'disabled' : ''} class="sketch-btn min-w-[34px] min-h-[34px] flex items-center justify-center text-xs bg-[var(--paper-card)] disabled:opacity-30" aria-label="上移">↑</button>
+              <button onclick="moveMason(${pos}, 1)" ${pos === 6 ? 'disabled' : ''} class="sketch-btn min-w-[34px] min-h-[34px] flex items-center justify-center text-xs bg-[var(--paper-card)] disabled:opacity-30" aria-label="下移">↓</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    window.dropMasonOrder = function(t) {
+      if (masonDragIdx === null || masonDragIdx === t) return;
+      const [m] = state.masonOrder.splice(masonDragIdx, 1);
+      state.masonOrder.splice(t, 0, m);
+      masonDragIdx = null;
+      saveState();
+      renderMasonOrder();
+    };
+    window.moveMason = function(p, d) {
+      const n = p + d;
+      if (n < 0 || n > 6) return;
+      [state.masonOrder[p], state.masonOrder[n]] = [state.masonOrder[n], state.masonOrder[p]];
+      saveState();
+      renderMasonOrder();
+    };
+    document.getElementById("btn-shuffle-mason").addEventListener("click", () => {
+      state.masonOrder = [3, 0, 5, 1, 6, 2, 4];
+      document.getElementById("mason-order-feedback").classList.add("hidden");
+      saveState();
+      renderMasonOrder();
+    });
+    document.getElementById("btn-check-mason").addEventListener("click", () => {
+      const ok = state.masonOrder.every((id, pos) => id === pos);
+      renderMasonOrder(true);
+      const fb = document.getElementById("mason-order-feedback");
+      fb.classList.remove("hidden");
+      if (ok) {
+        fb.innerHTML = `<span class="ink-stamp text-xs text-[var(--sage)] mr-2">✓ 演練 4 通關</span><strong>7 步驟完全正確！</strong>這套結構內化後，小安在現場就能靠心智推理彈性切題，不必低頭死盯稿子。`;
+        markCleared("p4");
+      } else {
+        fb.innerHTML = `<strong class="text-[var(--terracotta)]">💡 排序線索：</strong>先往下拆（1大問題 → 2小問題 → 3訪談主題）→ <strong>Step 4 第一次交叉核對</strong> → 做現場工具（5鬆散索引卡 → 6標準化段落）→ <strong>Step 7 最終核對</strong>！`;
+      }
+    });
+
+    // ==================== PRACTICE 5: CROSS-REF & KOZINETS 5-STEP ====================
+    const CROSSREF_ITEMS = [
+      { id: "c1", q: "「你對國家遺產稅法改革的政治立場是什麼？」", keep: false, hint: "這題跟『家人內部如何協商』直接相關嗎？", why: "應刪修！除非稅法直接左右家庭協商，否則偏離了小安的核心謎題。" },
+      { id: "c2", q: "「你未來 10 年的買房或退休計畫，有沒有把父母的房子算進去？」", keep: true, hint: "想想 Mini RQ：遺產預期是否進入個人人生規劃？", why: "保留！精準對應 Mini RQ，且能引出具體生活考量。" },
+      { id: "c3", q: "「在分擔長輩照顧與繼承上，你覺得『嫁進來的媳婦／女婿』跟血親界線在哪？」", keep: true, hint: "想想 Mini RQ：血親與姻親（in-laws）的納入與排除原則！", why: "保留！直擊家族界線協商的核心。" }
+    ];
+    function renderCrossRef() {
+      document.getElementById("crossref-list").innerHTML = CROSSREF_ITEMS.map(it => {
+        const st = state.crossRefDone[it.id];
+        return `
+          <div class="sketch-box-soft p-3 bg-[var(--paper-bg)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${st === 'wrong' ? 'shake-gentle' : ''}">
+            <div class="text-xs sm:text-sm space-y-1">
+              <div class="font-medium">${it.q}</div>
+              ${st === 'ok' ? `<div class="text-xs text-[var(--sage)] font-medium">✓ ${it.why}</div>` : ''}
+              ${st === 'wrong' ? `<div class="text-xs text-[var(--terracotta)]">💡 線索：${it.hint}</div>` : ''}
+            </div>
+            ${st !== 'ok' ? `
+              <div class="flex gap-2 shrink-0">
+                <button onclick="tryCrossRef('${it.id}', true)" class="sketch-btn px-2.5 py-1 text-xs bg-[var(--sage-soft)]">✓ 保留</button>
+                <button onclick="tryCrossRef('${it.id}', false)" class="sketch-btn px-2.5 py-1 text-xs bg-[var(--terracotta-soft)]">✗ 刪修</button>
+              </div>
+            ` : `<span class="ink-stamp text-[11px] text-[var(--sage)] shrink-0">已核對</span>`}
+          </div>
+        `;
+      }).join("");
+      const ok = CROSSREF_ITEMS.filter(x => state.crossRefDone[x.id] === "ok").length;
+      document.getElementById("p5-badge").textContent = `核對 ${ok} / 3`;
+      if (ok === 3 && state.koz5Ok) markCleared("p5");
+    }
+    window.tryCrossRef = function(id, choice) {
+      const it = CROSSREF_ITEMS.find(x => x.id === id);
+      state.crossRefDone[id] = choice === it.keep ? "ok" : "wrong";
+      saveState();
+      renderCrossRef();
+    };
+
+    const KOZ5_STEPS = ["定義研究問題與主題", "辨識並選擇線上社群", "參與觀察、蒐集與倫理", "資料分析與迭代詮釋", "撰寫報告與理論意涵"];
+    let koz5DragIdx = null;
+    function renderKoz5(checked = false) {
+      document.getElementById("koz5-list").innerHTML = state.koz5Order.map((id, pos) => {
+        let bg = "var(--paper-bg)";
+        if (checked || state.koz5Ok) bg = id === pos ? "var(--sage-soft)" : "var(--terracotta-soft)";
+        return `
+          <div draggable="true" ondragstart="koz5DragIdx=${pos}" ondragover="event.preventDefault()" ondrop="dropKoz5(${pos})"
+            class="drag-card sketch-box p-3 text-xs flex sm:flex-col items-center sm:items-stretch justify-between gap-2" style="background:${bg}">
+            <div><span class="font-mono font-bold text-[var(--ink-muted)]">#${pos + 1}</span> ${KOZ5_STEPS[id]}</div>
+            <div class="flex justify-end gap-1.5 shrink-0">
+              <button onclick="moveKoz5(${pos}, -1)" ${pos === 0 ? 'disabled' : ''} class="sketch-btn min-w-[32px] min-h-[32px] flex items-center justify-center bg-[var(--paper-card)] text-xs disabled:opacity-30" aria-label="往前移"><span class="sm:hidden">↑</span><span class="hidden sm:inline">←</span></button>
+              <button onclick="moveKoz5(${pos}, 1)" ${pos === 4 ? 'disabled' : ''} class="sketch-btn min-w-[32px] min-h-[32px] flex items-center justify-center bg-[var(--paper-card)] text-xs disabled:opacity-30" aria-label="往後移"><span class="sm:hidden">↓</span><span class="hidden sm:inline">→</span></button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    window.dropKoz5 = function(t) {
+      if (koz5DragIdx === null || koz5DragIdx === t) return;
+      const [m] = state.koz5Order.splice(koz5DragIdx, 1);
+      state.koz5Order.splice(t, 0, m);
+      koz5DragIdx = null;
+      state.koz5Ok = false;
+      saveState();
+      renderKoz5();
+    };
+    window.moveKoz5 = function(p, d) {
+      const n = p + d;
+      if (n < 0 || n > 4) return;
+      [state.koz5Order[p], state.koz5Order[n]] = [state.koz5Order[n], state.koz5Order[p]];
+      state.koz5Ok = false;
+      saveState();
+      renderKoz5();
+    };
+    document.getElementById("btn-check-koz5").addEventListener("click", () => {
+      const ok = state.koz5Order.every((id, pos) => id === pos);
+      const fb = document.getElementById("koz5-feedback");
+      fb.classList.remove("hidden");
+      if (ok) {
+        state.koz5Ok = true;
+        saveState();
+        fb.innerHTML = `<strong class="text-[var(--sage)]">✓ Kozinets 5 步驟完全正確！</strong>`;
+        if (CROSSREF_ITEMS.every(x => state.crossRefDone[x.id] === "ok")) markCleared("p5");
+      } else {
+        state.koz5Ok = false;
+        fb.innerHTML = `<strong class="text-[var(--terracotta)]">💡 線索：</strong>定問題 → 挑社群 → 進去參與觀察並守倫理 → 迭代分析 → 撰寫報告！`;
+      }
+      renderKoz5(true);
+    });
+
+    // ==================== PRACTICE 6: 4A SVG MATCHING ====================
+    const MATCH_LEFT = [
+      { id: "alt", label: "A1 · Alteration", sub: "媒介化改變", color: "var(--slate-soft)" },
+      { id: "ano", label: "A2 · Anonymity", sub: "匿名性與化名", color: "var(--plum-soft)" },
+      { id: "acc", label: "A3 · Accessibility", sub: "近用性與公私混合", color: "var(--sage-soft)" },
+      { id: "arc", label: "A4 · Archiving", sub: "自動存檔與持久痕跡", color: "var(--ochre-soft)" }
+    ];
+    const MATCH_RIGHT = [
+      { id: "acc", text: "在家中臥室卻站上全球聚光燈，形成罕見的「公私混合場域」（窺視與展演）。", hint: "提示：誰都能進來且在家面向全球，對應哪個 A？" },
+      { id: "arc", text: "Wayback Machine 與搜尋引擎自動保存，讓對話瞬間成為文本痕跡（Jones 1999）。", hint: "提示：自動保存歷史快照，對應哪個 A？" },
+      { id: "alt", text: "時間差、非同步碎片化與表情符號規範，如鐵路改寫主觀時空感（Schivelbusch）。", hint: "提示：科技媒介『改變』互動節奏與規範，對應哪個 A？" },
+      { id: "ano", text: "Turkle (1995) 多視窗扮演不同性別，與名言「在網路上沒人知道你是一隻狗」。", hint: "提示：身分實驗與難驗人口特徵，對應哪個 A？" }
+    ];
+    function renderMatch() {
+      document.getElementById("match-left").innerHTML = MATCH_LEFT.map(l => {
+        const paired = state.matchPairs[l.id], active = state.matchSelectedLeft === l.id;
+        return `
+          <button id="ml-${l.id}" onclick="pickMatchLeft('${l.id}')" class="sketch-btn w-full text-left p-3.5 text-xs ${active ? 'selected-pick' : ''}" style="background:${paired ? l.color : 'var(--paper-bg)'}">
+            <div class="flex items-center justify-between"><strong class="font-hand text-sm">${l.label}</strong><span class="text-[11px] text-[var(--ink-muted)]">${paired ? '✓ 已配對' : (active ? '● 請點現象卡' : '點此配對')}</span></div>
+            <div class="text-[11px] text-[var(--ink-muted)]">${l.sub}</div>
+          </button>
+        `;
+      }).join("");
+      const mobBanner = document.getElementById("match-mobile-status");
+      if (state.matchSelectedLeft) {
+        const sel = MATCH_LEFT.find(x => x.id === state.matchSelectedLeft);
+        mobBanner.textContent = `👇 已選取「${sel.label}」，請點選下方對應的現象卡`;
+        mobBanner.classList.remove("hidden");
+      } else {
+        mobBanner.classList.add("hidden");
+      }
+      document.getElementById("match-right").innerHTML = MATCH_RIGHT.map(r => {
+        const paired = state.matchPairs[r.id], leftObj = MATCH_LEFT.find(x => x.id === r.id);
+        return `
+          <button id="mr-${r.id}" onclick="pickMatchRight('${r.id}')" class="sketch-btn w-full text-left p-3.5 text-xs ${!paired && state.matchSelectedLeft ? 'border-dashed' : ''}" style="background:${paired ? leftObj.color : 'var(--paper-bg)'}">
+            <div class="leading-relaxed">${r.text}</div>
+            ${paired ? `<div class="mt-1.5 inline-block px-2 py-0.5 sketch-pill bg-[var(--paper-card)] text-[10px] font-bold">✓ 配對：${leftObj.label}</div>` : ''}
+          </button>
+        `;
+      }).join("");
+      const cnt = Object.keys(state.matchPairs).length;
+      document.getElementById("p6-badge").textContent = cnt === 4 ? "✓ 全數通關 (4/4)" : `已連線 ${cnt} / 4`;
+      if (cnt === 4) { document.getElementById("match-unlock").classList.remove("hidden"); document.getElementById("match-hint").classList.add("hidden"); markCleared("p6"); }
+      setTimeout(drawMatchLines, 20);
+    }
+    window.pickMatchLeft = function(id) { if (!state.matchPairs[id]) { state.matchSelectedLeft = state.matchSelectedLeft === id ? null : id; renderMatch(); } };
+    window.pickMatchRight = function(rid) {
+      if (!state.matchSelectedLeft || state.matchPairs[rid]) return;
+      const h = document.getElementById("match-hint");
+      if (state.matchSelectedLeft === rid) { state.matchPairs[rid] = true; state.matchSelectedLeft = null; h.classList.add("hidden"); saveState(); }
+      else { h.textContent = "↺ 連線不對喔！" + MATCH_RIGHT.find(x => x.id === rid).hint; h.classList.remove("hidden"); state.matchSelectedLeft = null; }
+      renderMatch();
+    };
+    function drawMatchLines() {
+      const svg = document.getElementById("match-svg");
+      if (!svg || svg.offsetParent === null) return;
+      const sr = svg.getBoundingClientRect();
+      const colors = { alt: "var(--slate)", ano: "var(--plum)", acc: "var(--sage)", arc: "var(--ochre)" };
+      let paths = "";
+      Object.keys(state.matchPairs).forEach(id => {
+        const l = document.getElementById("ml-" + id), r = document.getElementById("mr-" + id);
+        if (!l || !r) return;
+        const lr = l.getBoundingClientRect(), rr = r.getBoundingClientRect();
+        const x1 = lr.right - sr.left, y1 = lr.top + lr.height / 2 - sr.top;
+        const x2 = rr.left - sr.left, y2 = rr.top + rr.height / 2 - sr.top;
+        const cx1 = x1 + (x2 - x1) * 0.4, cx2 = x1 + (x2 - x1) * 0.6;
+        paths += `<path d="M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}" fill="none" stroke="${colors[id]}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 3"/>`;
+        paths += `<circle cx="${x1}" cy="${y1}" r="4" fill="${colors[id]}"/><circle cx="${x2}" cy="${y2}" r="4" fill="${colors[id]}"/>`;
+      });
+      svg.innerHTML = paths;
+    }
+
+    // ==================== PRACTICE 7: 3 WAYS OF READING BUCKETS ====================
+    const LENS_ITEMS = [
+      { id: "l1", text: "標記受訪者在提到大哥前「沉默了 4 秒」與確切詞彙", bucket: "literal", hint: "提示：這聚焦在對話的字面停頓與精確用詞！" },
+      { id: "l2", text: "追蹤訪談中問答輪替的精確順序與重複字眼", bucket: "literal", hint: "提示：記錄字面序列與語言形式，對應哪一副眼鏡？" },
+      { id: "l3", text: "推論「家裡的事嘛」背後隱含的長子繼承文化規範", bucket: "interpretive", hint: "提示：這是在推論言外之意與背後社會規範！" },
+      { id: "l4", text: "分析受訪者如何用「很自然地」合理化未明言的妥協", bucket: "interpretive", hint: "提示：讀出對方話語背後的潛台詞與文化意義！" },
+      { id: "l5", text: "檢討「是不是我太早丟出『不公平』一詞，才讓對方防衛？」", bucket: "reflexive", hint: "提示：這是把鏡頭轉回檢視訪員自己的提問喔！" },
+      { id: "l6", text: "記錄小安身為年輕女性研究者，面對年長男性受訪者的權力介面", bucket: "reflexive", hint: "提示：檢視研究者自身角色與互動介面，對應哪一箱？" }
+    ];
+    function renderLensBuckets() {
+      const pool = document.getElementById("lens-pool");
+      const unplaced = LENS_ITEMS.filter(x => !state.lensPlaced[x.id]);
+      pool.innerHTML = unplaced.length ? unplaced.map(x => `
+        <div draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${x.id}')" onclick="selectLens('${x.id}')"
+          class="drag-card sketch-btn px-3 py-2 text-xs bg-[var(--paper-bg)] ${state.lensSelected === x.id ? 'selected-pick' : ''}">
+          ✋ ${x.text}
+        </div>
+      `).join("") : `<div class="text-xs text-[var(--sage)] font-bold">全部 6 則筆記歸位完成！</div>`;
+
+      const banner = document.getElementById("lens-selected-banner");
+      if (state.lensSelected) {
+        const picked = LENS_ITEMS.find(x => x.id === state.lensSelected);
+        banner.textContent = `👇 已選取「${picked.text}」，請點選下方對應的讀法箱放入`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".lens-bucket").forEach(zone => {
+        const b = zone.dataset.bucket;
+        zone.classList.toggle("ready-target", Boolean(state.lensSelected));
+        const items = LENS_ITEMS.filter(x => state.lensPlaced[x.id] === b);
+        zone.querySelector(".bucket-items").innerHTML = items.map(x => `<div class="p-2 rounded bg-[var(--paper-card)] border border-[var(--line-pencil)] text-[11px]">✓ ${x.text}</div>`).join("");
+      });
+      const done = Object.keys(state.lensPlaced).length;
+      document.getElementById("p7-badge").textContent = done === 6 ? "✓ 通關 (6/6)" : `${done} / 6`;
+      if (done === 6) { document.getElementById("lens-unlock").classList.remove("hidden"); document.getElementById("lens-hint").classList.add("hidden"); markCleared("p7"); }
+    }
+    window.selectLens = function(id) { state.lensSelected = state.lensSelected === id ? null : id; renderLensBuckets(); };
+    setupBuckets(".lens-bucket", (dragId, bucket) => {
+      const id = dragId || state.lensSelected;
+      if (!id) return;
+      const item = LENS_ITEMS.find(x => x.id === id);
+      if (!item || state.lensPlaced[id]) return;
+      const hintEl = document.getElementById("lens-hint");
+      if (item.bucket === bucket) { state.lensPlaced[id] = bucket; state.lensSelected = null; hintEl.classList.add("hidden"); saveState(); }
+      else { hintEl.textContent = "↺ 彈回提示：" + item.hint; hintEl.classList.remove("hidden"); state.lensSelected = null; }
+      renderLensBuckets();
+    });
+
+    // ==================== PRACTICE 8: 6 FIELD DILEMMAS ====================
+    const SCENARIOS = [
+      { id: "sc1", tag: "Mason · 過度揭露 (pp. 67, 80)", title: "兩難 1：受訪者淚崩傾訴私密創傷", prompt: "訪談氣氛太溫暖，受訪者突然淚崩傾訴與研究無關的家庭創傷。小安該怎麼做？", options: [
+        { text: "A. 趁機深挖細節，這是最難得的真實資料。", ok: false, fb: "線索：Mason (p. 80) 警告要對『讓受訪者說了什麼』負起倫理責任，不應趁信任榨取隱私。再試一次！" },
+        { text: "B. 保持同理、暫停錄音確認對方意願與界線，不越界扮演心理諮商師。", ok: true, fb: "精準化解！避免把訪談變成 therapeutic encounter，既保護受訪者也守住研究倫理。" }
+      ]},
+      { id: "sc2", tag: "Mason · 知情同意 (pp. 80–82)", title: "兩難 2：關掉錄音機後的關鍵八卦", prompt: "受訪者訪前已簽同意書。關掉錄音機後他隨口補充了一句震撼內幕，小安能直接寫進論文並把逐字稿公開歸檔嗎？", options: [
+        { text: "A. 可以，已經簽了同意書，法律上站得住腳。", ok: false, fb: "線索：Murphy & Dingwall (2001) 批判制式簽名往往只保護研究者，不代表受訪者同意 off-the-record 內容被公開！" },
+        { text: "B. 不行！知情同意有五個層次，關機後的發言與資料歸檔皆須重新協商同意。", ok: true, fb: "精準化解！『完全知情同意』有其極限，必須以持續的道德協商面對（Mason, pp. 81–82）。" }
+      ]},
+      { id: "sc3", tag: "Mason · 權力反轉 (p. 80)", title: "兩難 3：面對強勢家族企業總裁的施壓", prompt: "小安訪談一位極具權勢的家族企業老闆，對方不斷強勢打斷並試圖主導議程。這代表小安不必守倫理、可以用陷阱題套話嗎？", options: [
+        { text: "A. 對，既然他掌權，倫理規範就不再適用。", ok: false, fb: "線索：Mason (p. 80) 明確指出即使權力反轉，也不能假設倫理不再適用！" },
+        { text: "B. 不對！權力是多向流動的，在保護自身安全底線下仍須維持倫理實踐。", ok: true, fb: "精準化解！打破『永遠是訪員壓迫受訪者』的單一想像，同時守住專業倫理。" }
+      ]},
+      { id: "sc4", tag: "Mason · 深度與廣度 (pp. 72–73)", title: "兩難 4：健談長輩偏題 20 分鐘 × 只剩 15 分鐘", prompt: "受訪長輩熱情聊了 20 分鐘無關的童年往事，時間只剩 15 分鐘，還有兩個關鍵 Mini-RQ 沒問到。", options: [
+        { text: "A. 為了禮貌完全不打斷，讓他講完就好。", ok: false, fb: "線索：Mason (p. 67) 警告這會讓訪談變成『愉快的社交對話』卻無法回答研究謎題！" },
+        { text: "B. 權衡深度與廣度，順著對方剛說的話找自然銜接點，溫和帶回核心主題。", ok: true, fb: "精準化解！兼顧『智力關聯度』與『社交流暢度』，正是質性訪員的功夫。" }
+      ]},
+      { id: "sc5", tag: "Kozinets · 推論邊界 (p. 65)", title: "兩難 5：只靠匿名論壇就能下全體結論嗎？", prompt: "小安在匿名家庭論壇看到壓倒性的「反對長子繼承」貼文，打算直接以此推論全台灣年輕人的普遍家庭處境。", options: [
+        { text: "A. 可以，網路存檔超完整，足以代表全體。", ok: false, fb: "線索：想想 Kozinets (p. 65) 的『丹麥土耳其移工論壇』案例！這屬於 Communities Online 喔。" },
+        { text: "B. 不行！論壇只是其中一個切面，必須與線下面對面訪談互補（Blended），避免以偏概全。", ok: true, fb: "精準化解！完美區分了『線上社群』與『社群在線上』的推論界線。" }
+      ]},
+      { id: "sc6", tag: "Kozinets · 4A 匿名與公私 (pp. 70–72)", title: "兩難 6：公開論壇的匿名自述能直接當真實人口證據嗎？", prompt: "公開論壇有位匿名網友自稱「35 歲媳婦」，發文超精彩。小安能直接認定她真實身分並把 ID 原封不動登進論文嗎？", options: [
+        { text: "A. 沒問題，公開貼文等於放棄隱私，自述身分也一定為真。", ok: false, fb: "線索：別忘了 4A 的 Anonymity（身分實驗）與 Accessibility（公私混合場域）！" },
+        { text: "B. 不行！若須驗證人口變項不能只信匿名自述（否則僅分析線上展演），且仍須落實匿名化等倫理保護。", ok: true, fb: "精準化解！同時顧及 Identification vs. Performance (p. 66) 與公私混合倫理。" }
+      ]}
+    ];
+    const scenarioLastMsg = {};
+    function renderScenarios() {
+      const solvedCnt = Object.keys(state.scenarioSolved).length;
+      document.getElementById("quiz-score").textContent = `已化解 ${solvedCnt} / ${SCENARIOS.length}`;
+      if (solvedCnt >= 4) markCleared("p8");
+      document.getElementById("scenario-pills").innerHTML = SCENARIOS.map((s, idx) => {
+        const solved = state.scenarioSolved[s.id];
+        let bg = idx === state.activeScenario ? "var(--ochre-soft)" : (solved ? "var(--sage-soft)" : "var(--paper-bg)");
+        return `<button onclick="setScenario(${idx})" class="sketch-pill px-3 py-1 text-xs ${idx === state.activeScenario ? 'font-bold' : ''}" style="background:${bg}">Q${idx + 1} ${solved ? '✓' : ''}</button>`;
+      }).join("");
+      const sc = SCENARIOS[state.activeScenario], msg = scenarioLastMsg[sc.id], solved = state.scenarioSolved[sc.id];
+      document.getElementById("scenario-stage").innerHTML = `
+        <div class="flex items-center justify-between"><span class="text-xs px-2.5 py-0.5 sketch-pill bg-[var(--paper-card)] text-[var(--ink-muted)]">${sc.tag}</span><span class="text-xs text-[var(--ink-muted)]">${state.activeScenario + 1} / ${SCENARIOS.length}</span></div>
+        <h4 class="font-hand text-lg font-bold">${sc.title}</h4>
+        <p class="text-sm">${sc.prompt}</p>
+        <div class="space-y-2">${sc.options.map((opt, oIdx) => `
+          <button onclick="tryScenario('${sc.id}', ${oIdx})" class="sketch-btn w-full text-left p-3 text-xs sm:text-sm ${solved && opt.ok ? 'bg-[var(--sage-soft)] font-bold' : 'bg-[var(--paper-card)]'}">${opt.text}</button>
+        `).join("")}</div>
+        ${msg ? `
+          <div class="sketch-box p-3.5 bg-[var(--paper-card)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="ink-stamp text-xs ${msg.ok ? 'text-[var(--sage)]' : 'text-[var(--terracotta)]'}">${msg.ok ? '✓ 化解成功' : '↺ 再想想'}</span>
+              ${msg.ok && state.activeScenario < SCENARIOS.length - 1 ? `<button onclick="setScenario(${state.activeScenario + 1})" class="sketch-btn px-3 py-1 text-xs bg-[var(--ochre-soft)]">下一題 →</button>` : ''}
+            </div>
+            <p class="text-xs sm:text-sm">${msg.fb}</p>
+          </div>
+        ` : ''}
+      `;
+    }
+    window.setScenario = function(i) { state.activeScenario = i; saveState(); renderScenarios(); };
+    window.tryScenario = function(id, oIdx) {
+      const opt = SCENARIOS.find(x => x.id === id).options[oIdx];
+      scenarioLastMsg[id] = opt;
+      if (opt.ok) { state.scenarioSolved[id] = true; saveState(); }
+      renderScenarios();
+    };
+
+    // ==================== COMPARISON & CHEAT SHEET ====================
+    const COMPARE_DIMS = [
+      { label: "核心隱喻", mason: "有目的的對話 (Conversations with a purpose, Burgess 1984)；拒絕「無結構」誤稱。", kozinets: "方法論調酒與拼裝 (Cocktail / Bricolage, Hobbs 2006)；依 CMC 調校的參與觀察。", syn: "皆拒絕僵化標準腳本，強調依研究謎題動態調適。" },
+      { label: "知識論", mason: "知識是互動中<strong>共構／重建（construction）</strong>的，非挖掘既有事實（excavation）。", kozinets: "真實與整體性皆社會建構；仰賴「研究者即工具（Sherry 1991）」的詮釋敏銳度。", syn: "同屬建構／詮釋陣營，高度重視研究者的反思性。" },
+      { label: "互動場域", mason: "面對面或同步直接對話，仰賴即時傾聽、非語言線索與現場節奏掌控。", kozinets: "電腦中介田野，具 <strong>4A</strong>：Alteration、Anonymity、Accessibility、Archiving。", syn: "Mason 精於線下同步對話；Kozinets 拆解數位媒介改寫互動的機制。" },
+      { label: "資料與解讀", mason: "錄音與逐字稿只是<strong>部分重建</strong>；區分<strong>字面、詮釋、反思</strong>三副眼鏡。", kozinets: "發聲即成<strong>持久文本痕跡（artifactual textual traces）</strong>，結合沉浸田野筆記。", syn: "原始紀錄皆非終點，須結合脈絡筆記與系統化詮釋。" },
+      { label: "設計藍圖", mason: "<strong>7 步驟規劃法</strong>（大→小→主題→雙向核對→鬆散雙卡→標準化段落→終檢）。", kozinets: "區分 <strong>Online Communities vs. Communities Online</strong>，以 3 準則定光譜與 5 步驟。", syn: "最高原則一致：所有方法決策都必須回扣<strong>研究問題（RQs）</strong>。" },
+      { label: "倫理與互補", mason: "警覺類諮商陷阱、權力反轉與同意書極限；盲點為過度依賴 talk &amp; text。", kozinets: "警覺匿名驗證難、公私混合隱私與過度推論線下風險；補足數位與空間觀察。", syn: "兩篇剛好互補！就像小安的混合研究，線上揭露潛台詞、線下補足真實脈絡。" }
+    ];
+    function renderComparison() {
+      document.getElementById("btn-toggle-all-compare").textContent = state.compareAll ? "切回單一維度" : "展開全部維度";
+      document.getElementById("compare-tabs").style.display = state.compareAll ? "none" : "flex";
+      document.getElementById("compare-tabs").innerHTML = COMPARE_DIMS.map((d, i) => `
+        <button onclick="setCompareDim(${i})" class="sketch-btn px-3 py-1 text-xs ${i === state.compareDim ? 'bg-[var(--ink-main)] text-[var(--paper-bg)] font-bold' : 'bg-[var(--paper-bg)]'}">${d.label}</button>
+      `).join("");
+      const list = state.compareAll ? COMPARE_DIMS : [COMPARE_DIMS[state.compareDim]];
+      document.getElementById("compare-content").innerHTML = list.map(d => `
+        <div class="space-y-2.5">
+          ${state.compareAll ? `<div class="font-hand font-bold text-sm">▸ ${d.label}</div>` : ''}
+          <div class="grid md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="sketch-box-soft p-3.5 bg-[var(--terracotta-soft)]/35"><strong>Mason (2002) 質性訪談：</strong><br/>${d.mason}</div>
+            <div class="sketch-box-soft p-3.5 bg-[var(--slate-soft)]/35"><strong>Kozinets (2010) 網路民族誌：</strong><br/>${d.kozinets}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--ochre-soft)]/45 text-xs"><strong>✨ 雙篇交匯：</strong>${d.syn}</div>
+        </div>
+      `).join("");
+    }
+    window.setCompareDim = function(i) { state.compareDim = i; saveState(); renderComparison(); };
+    document.getElementById("btn-toggle-all-compare").addEventListener("click", () => { state.compareAll = !state.compareAll; saveState(); renderComparison(); });
+
+    const CHEAT_TOGGLES = [
+      { key: "story", label: "6幕故事主線總結" },
+      { key: "mason", label: "Mason 核心概念" },
+      { key: "kozinets", label: "Kozinets 核心概念" },
+      { key: "compare", label: "雙篇對照表" },
+      { key: "dilemmas", label: "我的兩難通關筆記" },
+      { key: "refs", label: "關鍵引用文獻" }
+    ];
+    function buildCheatSheetMarkdown() {
+      const done = Object.values(state.cleared).filter(Boolean).length;
+      const lines = [`# 質性研究實戰小抄：Mason Ch.4 × Kozinets Ch.4（演練進度 ${done}/8）`, ""];
+      if (state.cheatOptions.story) {
+        lines.push("## 1. 貫穿全篇的研究決策主線");
+        lines.push("1. **破題心態**：放棄「挖礦腦（Excavation）」，將訪談視為互動中**共構情境知識（Construction）**的有目的對話。");
+        lines.push("2. **場域抉擇**：分清 `Online Communities`（純網路）vs. `Communities Online`（混合），依 3 大準則在 Fig 4.2 光譜定位。");
+        lines.push("3. **出征藍圖**：Mason 7 步驟（兩度交叉核對＋鬆散雙卡）搭配 Kozinets 5 步驟。");
+        lines.push("4. **數位現場**：理解電腦中介田野的 **4A**（Alteration / Anonymity / Accessibility / Archiving）。");
+        lines.push("5. **資料轉譯**：錄音逐字稿皆為「部分重建」，依研究目的搭配 **Literal / Interpretive / Reflexive** 三副眼鏡。");
+        lines.push("6. **倫理底線**：避開類諮商陷阱、正視權力反轉、認清同意書極限與線上公私混合倫理。", "");
+      }
+      if (state.cheatOptions.mason) {
+        lines.push("## 2. Mason (2002) Ch.4 必考精華");
+        lines.push("- **核心定義**：Conversations with a purpose (Burgess, 1984)；拒絕「無結構訪談」誤稱。");
+        lines.push("- **7 步驟規劃**：Big RQs → Mini RQs → Interview Topics → **Cross-reference** → 鬆散索引卡 → 標準化段落 → 最終核對。");
+        lines.push("- **三種讀法（p. 78）**：Literal（字面）、Interpretive（詮釋）、Reflexive（反思）。");
+        lines.push("- **倫理警覺（pp. 79–82）**：避免 *therapeutic encounter*、權力多向反轉、同意五層次與 Murphy & Dingwall (2001) 批判。", "");
+      }
+      if (state.cheatOptions.kozinets) {
+        lines.push("## 3. Kozinets (2010) Ch.4 必考精華");
+        lines.push("- **方法定位**：反駁 Hine (2000) 虛擬民族誌次等論；強調方法調酒與拼裝（bricolage）。");
+        lines.push("- **三大光譜準則（p. 66）**：社會世界整合度 / 實體觀察 vs. 線上言說 / 真實身分驗證 vs. 線上展演。");
+        lines.push("- **4A 特性（pp. 68–72）**：Alteration、Anonymity、Accessibility（公私混合）、Archiving（持久文本痕跡）。", "");
+      }
+      if (state.cheatOptions.compare) {
+        lines.push("## 4. 雙篇對照表");
+        lines.push("| 維度 | Mason (2002) 質性訪談 | Kozinets (2010) 網路民族誌 |");
+        lines.push("| --- | --- | --- |");
+        lines.push("| 核心隱喻 | Conversations with a purpose | Cocktail of methodologies / Bricolage |");
+        lines.push("| 知識論 | 互動共構情境知識、非挖掘 | 真實與整體性社會建構、研究者即工具 |");
+        lines.push("| 主要盲點 | 過度依賴 talk & text，忽略空間觀察 | 匿名驗證難、過度推論線下風險 |", "");
+      }
+      if (state.cheatOptions.dilemmas) {
+        lines.push("## 5. 我的田野兩難通關筆記");
+        const solved = SCENARIOS.filter(s => state.scenarioSolved[s.id]);
+        if (!solved.length) lines.push("- （尚未完成第六幕兩難演練，可往上挑戰！）", "");
+        else { solved.forEach(s => lines.push(`- **${s.title}**：${s.options.find(o => o.ok).fb}`)); lines.push(""); }
+      }
+      if (state.cheatOptions.refs) {
+        lines.push("## 6. 關鍵文獻速查");
+        lines.push("- Mason (2002) *Qualitative Researching* (2nd ed.), Ch.4; Burgess (1984); Kvale (1996); Murphy & Dingwall (2001).");
+        lines.push("- Kozinets (2010) *Netnography*, Ch.4; Hine (2000); Hobbs (2006); Sherry (1991); Baym (1999); Turkle (1995); Garcia et al. (2009); Jones (1999).");
+      }
+      return lines.join("\n");
+    }
+    function renderCheatSheet() {
+      document.getElementById("cheatsheet-toggles").innerHTML = CHEAT_TOGGLES.map(t => `
+        <label class="flex items-center gap-1.5 px-2.5 py-1 sketch-pill bg-[var(--paper-bg)] cursor-pointer select-none">
+          <input type="checkbox" ${state.cheatOptions[t.key] ? 'checked' : ''} onchange="toggleCheatOpt('${t.key}')" class="accent-[var(--sage)]" />
+          <span>${t.label}</span>
+        </label>
+      `).join("");
+      document.getElementById("cheatsheet-preview").textContent = buildCheatSheetMarkdown();
+    }
+    window.toggleCheatOpt = function(k) { state.cheatOptions[k] = !state.cheatOptions[k]; saveState(); renderCheatSheet(); };
+    document.getElementById("btn-copy-md").addEventListener("click", async () => {
+      const md = buildCheatSheetMarkdown();
+      try { await navigator.clipboard.writeText(md); } catch {
+        const ta = document.createElement("textarea"); ta.value = md; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      const t = document.getElementById("copy-toast"); t.classList.remove("hidden"); setTimeout(() => t.classList.add("hidden"), 2000);
+    });
+    document.getElementById("btn-download-md").addEventListener("click", () => {
+      const blob = new Blob([buildCheatSheetMarkdown()], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "Mason_Ch4_Kozinets_Ch4_HBR_CheatSheet.md";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    });
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    // ==================== INIT ====================
+    function renderAll(shouldScroll = false) {
+      renderNav(shouldScroll);
+      renderFlaws();
+      renderCommBuckets();
+      updateSpectrumUI();
+      renderMasonOrder(state.cleared.p4);
+      renderCrossRef();
+      renderKoz5(state.koz5Ok);
+      renderMatch();
+      renderLensBuckets();
+      renderScenarios();
+      renderComparison();
+      renderCheatSheet();
+      updateProgress();
+    }
+
+    loadState();
+    renderAll(false);
+  </script>
+</body>
+</html>
